@@ -5695,11 +5695,20 @@ public partial class CustomFVGsDetectorEngine : Robot
         // Absolute duplicate protection.
         // -------------------------------------------------
 
-        if (_alertedFvgKeys.Contains(key) ||
+        // -------------------------------------------------
+        // STAGE 6: PERSISTENT FVG EMAIL QUEUE
+        // -------------------------------------------------
+
+        // Any existing persistent record blocks a duplicate,
+        // regardless of its current status.
+        if (_fvgEmailQueueRecords.ContainsKey(key) ||
+            _alertedFvgKeys.Contains(key) ||
             _queuedFvgEmailKeys.Contains(key) ||
             _submittedFvgEmailKeys.Contains(key))
         {
-            Print($"FVG: Duplicate suppressed: {key}");
+            Print(
+                $"FVG EMAIL DUPLICATE SUPPRESSED | " +
+                $"Key={key}");
             return;
         }
 
@@ -5709,15 +5718,33 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-        // -------------------------------------------------
-        // Queue the FVG instead of sending immediately.
-        // -------------------------------------------------
+        DateTime nowUtc = DateTime.UtcNow;
+
+        EmailQueueRecord emailRecord = new EmailQueueRecord
+        {
+            Key = key,
+            Status = EmailQueueStatus.Pending,
+            Attempts = 0,
+            CreatedUtc = nowUtc,
+            UpdatedUtc = nowUtc,
+            Payload = SerializeFvgEmailPayload(fvg)
+        };
+
+        // Save Pending before adding the item to the sending queue.
+        _fvgEmailQueueRecords.Add(key, emailRecord);
+
+        if (!SaveFvgEmailQueueRecords())
+        {
+            Print(
+                $"FVG EMAIL NOT QUEUED | " +
+                $"Persistent save failed | Key={key}");
+            return;
+        }
 
         _fvgEmailQueue.Enqueue(fvg);
         _queuedFvgEmailKeys.Add(key);
 
         _queueCompletionLogged = false;
-
         _totalFvgEmailsQueued++;
 
         Print(
@@ -5727,9 +5754,10 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"{GetDirectionLabel(fvg.Direction)} | " +
             $"Position={_totalFvgEmailsQueued} | " +
             $"Pending={_fvgEmailQueue.Count} | " +
-            $"Total={_totalFvgEmailsQueued}");
+            $"Status=Pending | Persisted=True");
 
         PrintEmailQueueStatus("NEW FVG ADDED");
+
     }
 
     private void PrintEmailQueueStatus(string reason)
@@ -6511,31 +6539,57 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
+        
         string key = signal.Key;
 
-        if (_queuedTradeEntryEmailKeys.Contains(key) ||
+        // Any existing persistent record blocks a duplicate,
+        // regardless of its current status.
+        if (_tradeEntryEmailQueueRecords.ContainsKey(key) ||
+            _queuedTradeEntryEmailKeys.Contains(key) ||
             _submittedTradeEntryEmailKeys.Contains(key))
         {
             Print(
                 $"TRADE ENTRY EMAIL DUPLICATE SUPPRESSED | " +
                 $"Key={key}");
+            return;
+        }
 
+        DateTime nowUtc = DateTime.UtcNow;
+
+        EmailQueueRecord emailRecord = new EmailQueueRecord
+        {
+            Key = key,
+            Status = EmailQueueStatus.Pending,
+            Attempts = 0,
+            CreatedUtc = nowUtc,
+            UpdatedUtc = nowUtc,
+            Payload = SerializeTradeEntryEmailPayload(signal)
+        };
+
+        // Save Pending before adding the item to the sending queue.
+        _tradeEntryEmailQueueRecords.Add(key, emailRecord);
+
+        if (!SaveTradeEntryEmailQueueRecords())
+        {
+            Print(
+                $"TRADE ENTRY EMAIL NOT QUEUED | " +
+                $"Persistent save failed | Key={key}");
             return;
         }
 
         _tradeEntryEmailQueue.Enqueue(signal);
-
         _queuedTradeEntryEmailKeys.Add(key);
 
         _tradeEntryEmailQueueCompletionLogged = false;
-
         _totalTradeEntryEmailsQueued++;
 
         Print(
             $"TRADE ENTRY EMAIL QUEUED | " +
             $"Key={key} | " +
             $"Position={_totalTradeEntryEmailsQueued} | " +
-            $"Pending={_tradeEntryEmailQueue.Count}");
+            $"Pending={_tradeEntryEmailQueue.Count} | " +
+            $"Status=Pending | Persisted=True");
+
     }
 
     private void InitializeFvgDashboard()
