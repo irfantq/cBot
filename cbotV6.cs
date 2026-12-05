@@ -2307,6 +2307,65 @@ public partial class CustomFVGsDetectorEngine : Robot
         return true;
     }
 
+    private bool IsValidEmailQueueLines(string[] lines)
+    {
+        foreach (string line in lines)
+        {
+            if (string.IsNullOrWhiteSpace(line))
+                continue;
+
+            string[] parts = line.Split('|');
+
+            if (parts.Length != 6)
+                return false;
+
+            try
+            {
+                string key =
+                    System.Text.Encoding.UTF8.GetString(
+                        Convert.FromBase64String(parts[0]));
+
+                string payload =
+                    System.Text.Encoding.UTF8.GetString(
+                        Convert.FromBase64String(parts[5]));
+
+                if (string.IsNullOrWhiteSpace(key) ||
+                    string.IsNullOrWhiteSpace(payload))
+                {
+                    return false;
+                }
+            }
+            catch
+            {
+                return false;
+            }
+
+            if (!Enum.TryParse<EmailQueueStatus>(
+                    parts[1], false, out _))
+            {
+                return false;
+            }
+
+            if (!int.TryParse(
+                    parts[2],
+                    System.Globalization.NumberStyles.Integer,
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    out int attempts) ||
+                attempts < 0)
+            {
+                return false;
+            }
+
+            if (!IsStorageDateValid(parts[3]) ||
+                !IsStorageDateValid(parts[4]))
+            {
+                return false;
+            }
+        }
+
+        return true;
+    }
+
     // Write a complete new file without overwriting the previous
     // valid file until the new file has been flushed and verified.
     private void SaveStorageLinesAtomically(
@@ -2426,6 +2485,83 @@ public partial class CustomFVGsDetectorEngine : Robot
                 }
             }
         }
+    }
+
+    private bool SaveEmailQueueRecords(
+        string filePath,
+        Dictionary<string, EmailQueueRecord> records,
+        string description)
+    {
+        try
+        {
+            List<string> lines = new List<string>();
+
+            foreach (EmailQueueRecord record in records.Values)
+            {
+                if (record == null ||
+                    string.IsNullOrWhiteSpace(record.Key) ||
+                    string.IsNullOrWhiteSpace(record.Payload))
+                {
+                    throw new InvalidDataException(
+                        $"{description}: Invalid email queue record.");
+                }
+
+                string encodedKey =
+                    Convert.ToBase64String(
+                        System.Text.Encoding.UTF8.GetBytes(
+                            record.Key));
+
+                string encodedPayload =
+                    Convert.ToBase64String(
+                        System.Text.Encoding.UTF8.GetBytes(
+                            record.Payload));
+
+                string line = string.Join("|",
+                    encodedKey,
+                    record.Status.ToString(),
+                    record.Attempts.ToString(
+                        System.Globalization.CultureInfo.InvariantCulture),
+                    record.CreatedUtc.ToUniversalTime().ToString("O"),
+                    record.UpdatedUtc.ToUniversalTime().ToString("O"),
+                    encodedPayload);
+
+                lines.Add(line);
+            }
+
+            SaveStorageLinesAtomically(
+                filePath,
+                lines,
+                IsValidEmailQueueLines,
+                description);
+
+            Print(
+                $"EMAIL QUEUE STORAGE SAVED | " +
+                $"File={description} | " +
+                $"Records={records.Count}");
+
+            return true;
+        }
+        catch (Exception ex)
+        {
+            HandleStorageWriteFailure(description, ex);
+            return false;
+        }
+    }
+
+    private bool SaveFvgEmailQueueRecords()
+    {
+        return SaveEmailQueueRecords(
+            FvgEmailQueueFilePath,
+            _fvgEmailQueueRecords,
+            "FVG Email Queue");
+    }
+
+    private bool SaveTradeEntryEmailQueueRecords()
+    {
+        return SaveEmailQueueRecords(
+            TradeEntryEmailQueueFilePath,
+            _tradeEntryEmailQueueRecords,
+            "Trade Entry Email Queue");
     }
 
     // Load the main file if valid. Otherwise, attempt recovery
