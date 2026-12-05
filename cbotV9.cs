@@ -893,6 +893,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         // This must happen before normal startup processing begins.
         LoadPersistentEmailQueues();
 
+        EnsurePersistentEmailQueueFilesExist();
+
         if (_storageRecoveryFailed || _storageWriteFailed)
         {
             Print(
@@ -2889,6 +2891,40 @@ public partial class CustomFVGsDetectorEngine : Robot
             Print(
                 "EMAIL QUEUE RECOVERY FAILED | " +
                 $"Error={ex}");
+        }
+    }
+
+    private void EnsurePersistentEmailQueueFilesExist()
+    {
+        try
+        {
+            Directory.CreateDirectory(BotDataPath);
+
+            if (!System.IO.File.Exists(FvgEmailQueueFilePath))
+            {
+                if (!SaveFvgEmailQueueRecords())
+                    return;
+
+                Print(
+                    $"FVG EMAIL QUEUE FILE CREATED | " +
+                    $"Path={FvgEmailQueueFilePath}");
+            }
+
+            if (!System.IO.File.Exists(TradeEntryEmailQueueFilePath))
+            {
+                if (!SaveTradeEntryEmailQueueRecords())
+                    return;
+
+                Print(
+                    $"TRADE ENTRY EMAIL QUEUE FILE CREATED | " +
+                    $"Path={TradeEntryEmailQueueFilePath}");
+            }
+        }
+        catch (Exception ex)
+        {
+            HandleStorageWriteFailure(
+                "Persistent Email Queue Initialisation",
+                ex);
         }
     }
 
@@ -5782,25 +5818,74 @@ public partial class CustomFVGsDetectorEngine : Robot
             $"Attempts={_emailAttemptCount}");
     }
 
+    private bool SetFvgEmailQueueStatus(
+        string key,
+        EmailQueueStatus newStatus,
+        int attempts)
+    {
+        if (!_fvgEmailQueueRecords.TryGetValue(
+                key,
+                out EmailQueueRecord record))
+        {
+            Print($"FVG EMAIL STATUS UPDATE FAILED | Missing key={key}");
+            return false;
+        }
+
+        EmailQueueStatus oldStatus = record.Status;
+        int oldAttempts = record.Attempts;
+        DateTime oldUpdatedUtc = record.UpdatedUtc;
+
+        record.Status = newStatus;
+        record.Attempts = attempts;
+        record.UpdatedUtc = DateTime.UtcNow;
+
+        if (SaveFvgEmailQueueRecords())
+            return true;
+
+        record.Status = oldStatus;
+        record.Attempts = oldAttempts;
+        record.UpdatedUtc = oldUpdatedUtc;
+
+        return false;
+    }
+
+    private bool SetTradeEntryEmailQueueStatus(
+        string key,
+        EmailQueueStatus newStatus,
+        int attempts)
+    {
+        if (!_tradeEntryEmailQueueRecords.TryGetValue(
+                key,
+                out EmailQueueRecord record))
+        {
+            Print(
+                $"TRADE ENTRY EMAIL STATUS UPDATE FAILED | Missing key={key}");
+            return false;
+        }
+
+        EmailQueueStatus oldStatus = record.Status;
+        int oldAttempts = record.Attempts;
+        DateTime oldUpdatedUtc = record.UpdatedUtc;
+
+        record.Status = newStatus;
+        record.Attempts = attempts;
+        record.UpdatedUtc = DateTime.UtcNow;
+
+        if (SaveTradeEntryEmailQueueRecords())
+            return true;
+
+        record.Status = oldStatus;
+        record.Attempts = oldAttempts;
+        record.UpdatedUtc = oldUpdatedUtc;
+
+        return false;
+    }
+
     private void ProcessFvgEmailQueue()
     {
-        if (!EnableFvgEmailAlerts)
-            return;
-
-        if (_fvgEmailQueue.Count == 0)
+        if (!EnableFvgEmailAlerts ||
+            _fvgEmailQueue.Count == 0)
         {
-            if (_totalFvgEmailsQueued > 0 &&
-                _emailSubmittedCount >= _totalFvgEmailsQueued &&
-                !_queueCompletionLogged)
-            {
-                _queueCompletionLogged = true;
-
-                Print(
-                    $"FVG EMAIL QUEUE COMPLETE | " +
-                    $"All {_totalFvgEmailsQueued} email submissions completed. " +
-                    $"Pending=0 | FailedAttempts={_emailFailedAttemptCount}");
-            }
-
             return;
         }
 
@@ -5821,44 +5906,49 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         string key = fvg.Key;
 
-        int attemptNumber = 1;
-
-        if (_emailAttemptsByFvg.TryGetValue(
-            key,
-            out int previousAttempts))
+        if (!_fvgEmailQueueRecords.TryGetValue(
+                key,
+                out EmailQueueRecord record))
         {
-            attemptNumber = previousAttempts + 1;
-        }
-
-        _emailAttemptsByFvg[key] = attemptNumber;
-
-        if (attemptNumber > MaxEmailAttempts)
-        {
-            _fvgEmailQueue.Dequeue();
-            _queuedFvgEmailKeys.Remove(key);
-
             Print(
-                $"FVG EMAIL ABANDONED | " +
-                $"{fvg.SymbolName} | " +
-                $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
-                $"{GetDirectionLabel(fvg.Direction)} | " +
-                $"Attempts={attemptNumber - 1}/{MaxEmailAttempts}");
-
+                $"FVG EMAIL BLOCKED | " +
+                $"Persistent record missing | Key={key}");
+            Stop();
             return;
         }
 
-        int pendingBefore = _fvgEmailQueue.Count;
+        if (record.Status != EmailQueueStatus.Pending)
+        {
+            Print(
+                $"FVG EMAIL BLOCKED | " +
+                $"Unexpected status={record.Status} | Key={key}");
+            Stop();
+            return;
+        }
 
+        int attemptNumber = record.Attempts + 1;
+
+        // Save Sending BEFORE calling the email API.
+        if (!SetFvgEmailQueueStatus(
+                key,
+                EmailQueueStatus.Sending,
+                attemptNumber))
+        {
+            Print(
+                $"FVG EMAIL NOT SENT | " +
+                $"Could not persist Sending status | Key={key}");
+            return;
+        }
+
+        _emailAttemptsByFvg[key] = attemptNumber;
         _emailAttemptCount++;
 
         Print(
             $"FVG EMAIL ATTEMPT | " +
             $"{fvg.SymbolName} | " +
             $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
-            $"{GetDirectionLabel(fvg.Direction)} | " +
-            $"Max. Email Attempts={attemptNumber}/{MaxEmailAttempts} | " +
-            $"Pending={pendingBefore} | " +
-            $"Accepted={_emailSubmittedCount}/{_totalFvgEmailsQueued}");
+            $"Attempt={attemptNumber} | " +
+            $"Status=Sending | Persisted=True");
 
         try
         {
@@ -5866,71 +5956,79 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             _lastEmailSendTime = Server.Time;
 
-            if (submitted)
+            if (!submitted)
             {
-                // Only remove the item after SendEmail() returned
-                // without throwing an exception.
-                _fvgEmailQueue.Dequeue();
-
-                _queuedFvgEmailKeys.Remove(key);
-                _failedFvgEmailKeys.Remove(key);
-
-                _submittedFvgEmailKeys.Add(key);
-                _alertedFvgKeys.Add(key);
-
-                _emailSubmittedCount++;
-
-                Print(
-                    $"FVG EMAIL SUBMITTED | " +
-                    $"{fvg.SymbolName} | " +
-                    $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
-                    $"{GetDirectionLabel(fvg.Direction)} | " +
-                    $"Progress={_emailSubmittedCount}/{_totalFvgEmailsQueued} | " +
-                    $"Pending={_fvgEmailQueue.Count} | " +
-                    $"Outstanding=" +
-                    $"{Math.Max(0, _totalFvgEmailsQueued - _emailSubmittedCount)}");
-
-                if (_fvgEmailQueue.Count == 0)
+                // A non-submission result is treated conservatively.
+                if (SetFvgEmailQueueStatus(
+                        key,
+                        EmailQueueStatus.NeedsReview,
+                        attemptNumber))
                 {
+                    _fvgEmailQueue.Dequeue();
+                    _queuedFvgEmailKeys.Remove(key);
+
                     Print(
-                        $"FVG EMAIL QUEUE COMPLETE | " +
-                        $"All {_totalFvgEmailsQueued} FVG email submissions completed. " +
-                        $"Pending=0.");
+                        $"FVG EMAIL NEEDS REVIEW | " +
+                        $"Send returned false | Key={key}");
                 }
+
+                return;
             }
-            else
+
+            // Save Submitted BEFORE removing the queued item.
+            if (!SetFvgEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.Submitted,
+                    attemptNumber))
             {
                 Print(
-                    $"FVG EMAIL NOT SUBMITTED | " +
-                    $"{fvg.SymbolName} | " +
-                    $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
-                    $"{GetDirectionLabel(fvg.Direction)} | " +
-                    $"Pending={_fvgEmailQueue.Count} | " +
-                    $"The item remains queued for retry.");
+                    $"FVG EMAIL SUBMISSION UNCERTAIN | " +
+                    $"Could not persist Submitted status | Key={key}");
+                return;
             }
+
+            _fvgEmailQueue.Dequeue();
+            _queuedFvgEmailKeys.Remove(key);
+            _failedFvgEmailKeys.Remove(key);
+            _submittedFvgEmailKeys.Add(key);
+            _alertedFvgKeys.Add(key);
+
+            _emailSubmittedCount++;
+
+            Print(
+                $"FVG EMAIL SUBMITTED | " +
+                $"{fvg.SymbolName} | " +
+                $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
+                $"{GetDirectionLabel(fvg.Direction)} | " +
+                $"Status=Submitted | Persisted=True | " +
+                $"Pending={_fvgEmailQueue.Count}");
         }
         catch (Exception ex)
         {
             _lastEmailSendTime = Server.Time;
-
             _emailFailedAttemptCount++;
-
             _failedFvgEmailKeys.Add(key);
 
-            Print(
-                $"FVG EMAIL FAILED | " +
-                $"{fvg.SymbolName} | " +
-                $"{GetTimeframeLabel(fvg.TimeFrame)} | " +
-                $"{GetDirectionLabel(fvg.Direction)} | " +
-                $"Error={ex.Message} | " +
-                $"Pending={_fvgEmailQueue.Count} | " +
-                $"Will retry.");
+            // Do not retry an ambiguous send exception automatically.
+            if (SetFvgEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.NeedsReview,
+                    attemptNumber))
+            {
+                _fvgEmailQueue.Dequeue();
+                _queuedFvgEmailKeys.Remove(key);
+
+                Print(
+                    $"FVG EMAIL NEEDS REVIEW | " +
+                    $"Key={key} | " +
+                    $"Error={ex.Message} | " +
+                    $"AutomaticRetry=False");
+            }
         }
 
         if (_fvgEmailQueue.Count != _lastLoggedPendingCount)
         {
             _lastLoggedPendingCount = _fvgEmailQueue.Count;
-
             PrintEmailQueueStatus("QUEUE UPDATE");
         }
     }
@@ -6312,12 +6410,31 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         string key = signal.Key;
 
-        // Revalidate immediately before any email attempt.
-        // Also ensure the queued signal still matches the saved signal.
+        if (!_tradeEntryEmailQueueRecords.TryGetValue(
+                key,
+                out EmailQueueRecord record))
+        {
+            Print(
+                $"TRADE ENTRY EMAIL BLOCKED | " +
+                $"Persistent record missing | Key={key}");
+            Stop();
+            return;
+        }
+
+        if (record.Status != EmailQueueStatus.Pending)
+        {
+            Print(
+                $"TRADE ENTRY EMAIL BLOCKED | " +
+                $"Unexpected status={record.Status} | Key={key}");
+            Stop();
+            return;
+        }
+
+        // Revalidate immediately before sending.
         if (!IsTradeEntrySignalCurrentlyActionable(
-            signal,
-            out FvgRecord validatedLtfRecord,
-            out FvgRecord validatedHtfRecord) ||
+                signal,
+                out FvgRecord validatedLtfRecord,
+                out FvgRecord validatedHtfRecord) ||
             !_tradeEntrySignals.TryGetValue(
                 key,
                 out TradeEntrySignal currentSignal) ||
@@ -6327,42 +6444,46 @@ public partial class CustomFVGsDetectorEngine : Robot
             currentSignal.TriggerTime.ToUniversalTime() !=
                 signal.TriggerTime.ToUniversalTime())
         {
-            _tradeEntryEmailQueue.Dequeue();
+            // Preserve the cancellation decision before removing the item.
+            if (SetTradeEntryEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.Cancelled,
+                    record.Attempts))
+            {
+                _tradeEntryEmailQueue.Dequeue();
+                _queuedTradeEntryEmailKeys.Remove(key);
+                _failedTradeEntryEmailKeys.Remove(key);
 
-            _queuedTradeEntryEmailKeys.Remove(key);
-            _failedTradeEntryEmailKeys.Remove(key);
-            _tradeEntryEmailAttempts.Remove(key);
-
-            Print(
-                $"TRADE ENTRY EMAIL CANCELLED | " +
-                $"Signal is no longer valid | Key={key}");
+                Print(
+                    $"TRADE ENTRY EMAIL CANCELLED | " +
+                    $"Signal no longer valid | Key={key}");
+            }
 
             return;
         }
 
-        int attemptNumber =
-            _tradeEntryEmailAttempts.TryGetValue(
+        int attemptNumber = record.Attempts + 1;
+
+        // Save Sending BEFORE calling Notifications.SendEmail().
+        if (!SetTradeEntryEmailQueueStatus(
                 key,
-                out int previousAttempts)
-                    ? previousAttempts + 1
-                    : 1;
+                EmailQueueStatus.Sending,
+                attemptNumber))
+        {
+            Print(
+                $"TRADE ENTRY EMAIL NOT SENT | " +
+                $"Could not persist Sending status | Key={key}");
+            return;
+        }
 
         _tradeEntryEmailAttempts[key] = attemptNumber;
-
-        if (attemptNumber > MaxTradeEntryEmailAttempts)
-        {
-            _tradeEntryEmailQueue.Dequeue();
-            _queuedTradeEntryEmailKeys.Remove(key);
-
-            Print(
-                $"TRADE ENTRY EMAIL ABANDONED | " +
-                $"Key={key} | " +
-                $"Attempts={MaxTradeEntryEmailAttempts}");
-
-            return;
-        }
-
         _tradeEntryEmailAttemptCount++;
+
+        Print(
+            $"TRADE ENTRY EMAIL ATTEMPT | " +
+            $"Key={key} | " +
+            $"Attempt={attemptNumber} | " +
+            $"Status=Sending | Persisted=True");
 
         try
         {
@@ -6370,34 +6491,53 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             _lastTradeEntryEmailSendTime = Server.Time;
 
+            // Save Submitted BEFORE removing the queued item.
+            if (!SetTradeEntryEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.Submitted,
+                    attemptNumber))
+            {
+                Print(
+                    $"TRADE ENTRY EMAIL SUBMISSION UNCERTAIN | " +
+                    $"Could not persist Submitted status | Key={key}");
+                return;
+            }
+
             _tradeEntryEmailQueue.Dequeue();
             _queuedTradeEntryEmailKeys.Remove(key);
             _failedTradeEntryEmailKeys.Remove(key);
-
             _submittedTradeEntryEmailKeys.Add(key);
+
             _tradeEntryEmailSubmittedCount++;
 
             Print(
                 $"TRADE ENTRY EMAIL SUBMITTED | " +
                 $"Key={key} | " +
-                $"Attempt={attemptNumber}/{MaxTradeEntryEmailAttempts} | " +
-                $"Submitted={_tradeEntryEmailSubmittedCount}/" +
-                $"{_totalTradeEntryEmailsQueued} | " +
+                $"Status=Submitted | Persisted=True | " +
                 $"Pending={_tradeEntryEmailQueue.Count}");
         }
         catch (Exception ex)
         {
             _lastTradeEntryEmailSendTime = Server.Time;
-
             _tradeEntryEmailFailedAttemptCount++;
             _failedTradeEntryEmailKeys.Add(key);
 
-            Print(
-                $"TRADE ENTRY EMAIL FAILED | " +
-                $"Key={key} | " +
-                $"Attempt={attemptNumber}/{MaxTradeEntryEmailAttempts} | " +
-                $"Error={ex.Message} | " +
-                $"Will retry if attempts remain.");
+            // An exception does not guarantee that the email
+            // was never accepted. Do not automatically retry.
+            if (SetTradeEntryEmailQueueStatus(
+                    key,
+                    EmailQueueStatus.NeedsReview,
+                    attemptNumber))
+            {
+                _tradeEntryEmailQueue.Dequeue();
+                _queuedTradeEntryEmailKeys.Remove(key);
+
+                Print(
+                    $"TRADE ENTRY EMAIL NEEDS REVIEW | " +
+                    $"Key={key} | " +
+                    $"Error={ex.Message} | " +
+                    $"AutomaticRetry=False");
+            }
         }
 
         if (_tradeEntryEmailQueue.Count !=
@@ -6411,8 +6551,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                 $"Total={_totalTradeEntryEmailsQueued} | " +
                 $"Submitted={_tradeEntryEmailSubmittedCount} | " +
                 $"Pending={_tradeEntryEmailQueue.Count} | " +
-                $"FailedAttempts={_tradeEntryEmailFailedAttemptCount} | " +
-                $"Attempts={_tradeEntryEmailAttemptCount}");
+                $"FailedAttempts={_tradeEntryEmailFailedAttemptCount}");
         }
     }
 
