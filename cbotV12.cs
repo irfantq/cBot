@@ -2038,6 +2038,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         _dashboardSpreadTexts.Clear();
         _dashboardBiasAlignmentTexts.Clear();
+        _dashboardTrappedOrderflowTexts.Clear();
 
         if (_fvgAlertWindow != null)
         {
@@ -7138,9 +7139,9 @@ public partial class CustomFVGsDetectorEngine : Robot
         {
             Text = "—",
 
-            Padding = new Thickness(2, 0, 2, 0),
+            Padding = new Thickness(3, 0, 3, 0),
 
-            FontSize = 13,
+            FontSize = 11,
             FontWeight = FontWeight.Bold,
 
             ForegroundColor = Color.LightGray,
@@ -7434,7 +7435,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         if (!hasOpposingOverlap)
         {
-            displayText = "✓";
+            displayText = "✔";
             return true;
         }
 
