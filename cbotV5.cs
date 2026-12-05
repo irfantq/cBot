@@ -29,6 +29,13 @@ public partial class CustomFVGsDetectorEngine : Robot
     private string TradeEntryFilePath =>
         Path.Combine(BotDataPath, "trade_entry_signals.txt");
 
+    // Stage 6: Persistent Email Queue Files.
+    private string FvgEmailQueueFilePath =>
+        Path.Combine(BotDataPath, "fvg_email_queue.txt");
+
+    private string TradeEntryEmailQueueFilePath =>
+        Path.Combine(BotDataPath, "trade_entry_email_queue.txt");
+
     // cBot Data Storage Recovery Controls
     // Stage 5: Storage Recovery State.
     private bool _storageRecoveryFailed;
@@ -672,11 +679,46 @@ public partial class CustomFVGsDetectorEngine : Robot
     private const int DashboardUpdateIntervalSeconds = 1;
 
     // -------------------------------------------------
+    // STAGE 6: PERSISTENT EMAIL QUEUE RECORDS
+    // -------------------------------------------------
+
+    private enum EmailQueueStatus
+    {
+        Pending,
+        Sending,
+        Submitted,
+        Failed,
+        Cancelled,
+        NeedsReview
+    }
+
+    private sealed class EmailQueueRecord
+    {
+        public string Key { get; set; }
+
+        public EmailQueueStatus Status { get; set; }
+
+        public int Attempts { get; set; }
+
+        public DateTime CreatedUtc { get; set; }
+
+        public DateTime UpdatedUtc { get; set; }
+
+        // Base64-encoded email item data.
+        // FVG and Trade Entry payloads will be decoded separately.
+        public string Payload { get; set; }
+    }
+
+    // -------------------------------------------------
     // FVG EMAIL QUEUE STATE
     // -------------------------------------------------
 
     private readonly Queue<FvgFormation> _fvgEmailQueue =
         new Queue<FvgFormation>();
+
+    private readonly Dictionary<string, EmailQueueRecord>
+        _fvgEmailQueueRecords =
+            new Dictionary<string, EmailQueueRecord>();
 
     // Prevent duplicate FVGs from entering the queue.
     private readonly HashSet<string> _queuedFvgEmailKeys =
@@ -743,6 +785,10 @@ public partial class CustomFVGsDetectorEngine : Robot
     private readonly Queue<TradeEntrySignal>
         _tradeEntryEmailQueue =
             new Queue<TradeEntrySignal>();
+
+    private readonly Dictionary<string, EmailQueueRecord>
+        _tradeEntryEmailQueueRecords =
+            new Dictionary<string, EmailQueueRecord>();
 
     private readonly HashSet<string>
         _queuedTradeEntryEmailKeys =
