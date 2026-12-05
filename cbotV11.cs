@@ -615,6 +615,10 @@ public partial class CustomFVGsDetectorEngine : Robot
         _dashboardBiasAlignmentTexts =
             new Dictionary<string, TextBlock>();
 
+    private readonly Dictionary<string, TextBlock>
+        _dashboardTrappedOrderflowTexts =
+            new Dictionary<string, TextBlock>();
+
     // One Border per complete symbol row.
     private readonly Dictionary<string, Border> _dashboardRowBorders =
         new Dictionary<string, Border>();
@@ -6892,7 +6896,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             // Trapped Orderflow Cell for M1-W1 will be Replaced Here
             AddDashboardTrappedOrderflowCell(
                 rowGrid, 0, 6,
-                symbolName);
+                symbolName,
+                TimeFrame.Monthly);
 
             AddDashboardTradeEntryCell(
                 rowGrid, 0, 7,
@@ -6927,7 +6932,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             // Trapped Orderflow Cell for W1-D1 will be Replaced Here
             AddDashboardTrappedOrderflowCell(
                 rowGrid, 0, 12,
-                symbolName);
+                symbolName,
+                TimeFrame.Weekly);
 
             AddDashboardFvgButton(
                 rowGrid, 0, 13,
@@ -6967,7 +6973,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             // Trapped Orderflow Cell for D1-4H will be Replaced Here
             AddDashboardTrappedOrderflowCell(
                 rowGrid, 0, 19,
-                symbolName);
+                symbolName,
+                TimeFrame.Daily);
 
             AddDashboardFvgButton(
                 rowGrid, 0, 20,
@@ -7308,35 +7315,28 @@ public partial class CustomFVGsDetectorEngine : Robot
         Grid dashboardGrid,
         int row,
         int column,
-        string symbolName)
+        string symbolName,
+        TimeFrame primaryTimeFrame)
     {
         TextBlock textBlock = new TextBlock
         {
             Text = "—",
-
-            Padding =
-                new Thickness(3, 0, 3, 0),
-
+            Padding = new Thickness(3, 0, 3, 0),
             FontSize = 11,
             FontWeight = FontWeight.Bold,
-
-            ForegroundColor =
-                Color.LightGray,
-
-            BackgroundColor =
-                Color.FromHex("#0F0F0F"),
-
-            HorizontalAlignment =
-                HorizontalAlignment.Stretch,
-
-            VerticalAlignment =
-                VerticalAlignment.Center,
-
-            TextAlignment =
-                TextAlignment.Center,
-
+            ForegroundColor = Color.LightGray,
+            BackgroundColor = Color.FromHex("#0F0F0F"),
+            HorizontalAlignment = HorizontalAlignment.Stretch,
+            VerticalAlignment = VerticalAlignment.Center,
+            TextAlignment = TextAlignment.Center,
             IsHitTestVisible = false
         };
+
+        string key =
+            $"{symbolName}|{primaryTimeFrame.Name}";
+
+        _dashboardTrappedOrderflowTexts[key] =
+            textBlock;
 
         Border border =
             CreateDashboardCellBorder(textBlock);
@@ -7345,6 +7345,238 @@ public partial class CustomFVGsDetectorEngine : Robot
             border,
             row,
             column);
+    }
+
+    private bool TryGetTrappedOrderflowResult(
+        string symbolName,
+        TimeFrame primaryTimeFrame,
+        out bool hasOpposingOverlap,
+        out string displayText)
+    {
+        hasOpposingOverlap = false;
+        displayText = "—";
+
+        TimeFrame secondaryTimeFrame;
+
+        if (primaryTimeFrame == TimeFrame.Monthly)
+            secondaryTimeFrame = TimeFrame.Weekly;
+        else if (primaryTimeFrame == TimeFrame.Weekly)
+            secondaryTimeFrame = TimeFrame.Daily;
+        else if (primaryTimeFrame == TimeFrame.Daily)
+            secondaryTimeFrame = TimeFrame.Hour4;
+        else
+            return false;
+
+        // Use the same latest active FVG selector as the
+        // dashboard's HTF FVG and Trade Entry selection.
+        FvgRecord primaryRecord =
+            FindLatestActiveFvg(
+                symbolName,
+                primaryTimeFrame);
+
+        if (primaryRecord == null ||
+            primaryRecord.Formation == null ||
+            !primaryRecord.TradeEntryTpTarget.HasValue)
+        {
+            return false;
+        }
+
+        FvgFormation primaryFvg =
+            primaryRecord.Formation;
+
+        double primaryBoundary =
+            primaryFvg.Direction == FvgDirection.Bullish
+                ? primaryFvg.LowerPrice
+                : primaryFvg.UpperPrice;
+
+        double target =
+            primaryRecord.TradeEntryTpTarget.Value;
+
+        if (double.IsNaN(primaryBoundary) ||
+            double.IsInfinity(primaryBoundary) ||
+            double.IsNaN(target) ||
+            double.IsInfinity(target))
+        {
+            return false;
+        }
+
+        // Normalize the primary FVG-to-ERL range.
+        double rangeLow =
+            Math.Min(primaryBoundary, target);
+
+        double rangeHigh =
+            Math.Max(primaryBoundary, target);
+
+        FvgDirection opposingDirection =
+            primaryFvg.Direction == FvgDirection.Bullish
+                ? FvgDirection.Bearish
+                : FvgDirection.Bullish;
+
+        bool primaryTimeFrameOverlap =
+            HasOpposingFvgOverlap(
+                symbolName,
+                primaryTimeFrame,
+                opposingDirection,
+                rangeLow,
+                rangeHigh);
+
+        bool secondaryTimeFrameOverlap =
+            HasOpposingFvgOverlap(
+                symbolName,
+                secondaryTimeFrame,
+                opposingDirection,
+                rangeLow,
+                rangeHigh);
+
+        hasOpposingOverlap =
+            primaryTimeFrameOverlap ||
+            secondaryTimeFrameOverlap;
+
+        if (!hasOpposingOverlap)
+        {
+            displayText = "✓";
+            return true;
+        }
+
+        string primaryLabel =
+            primaryTimeFrame == TimeFrame.Monthly
+                ? "M1"
+                : primaryTimeFrame == TimeFrame.Weekly
+                    ? "W1"
+                    : "D1";
+
+        string secondaryLabel =
+            secondaryTimeFrame == TimeFrame.Weekly
+                ? "W1"
+                : secondaryTimeFrame == TimeFrame.Daily
+                    ? "D1"
+                    : "4H";
+
+        string directionLabel =
+            opposingDirection == FvgDirection.Bearish
+                ? "Bear"
+                : "Bull";
+
+        if (primaryTimeFrameOverlap &&
+            secondaryTimeFrameOverlap)
+        {
+            displayText =
+                $"{primaryLabel}+{secondaryLabel} {directionLabel}";
+        }
+        else if (primaryTimeFrameOverlap)
+        {
+            displayText =
+                $"{primaryLabel} {directionLabel}";
+        }
+        else
+        {
+            displayText =
+                $"{secondaryLabel} {directionLabel}";
+        }
+
+        return true;
+    }
+
+    private bool HasOpposingFvgOverlap(
+        string symbolName,
+        TimeFrame opposingTimeFrame,
+        FvgDirection opposingDirection,
+        double rangeLow,
+        double rangeHigh)
+    {
+        foreach (FvgRecord record in _fvgRegistry.Values)
+        {
+            if (record == null ||
+                record.Formation == null ||
+                !record.IsActive ||
+                record.State != FvgLifecycleState.Active)
+            {
+                continue;
+            }
+
+            FvgFormation fvg =
+                record.Formation;
+
+            if (fvg.TimeFrame != opposingTimeFrame ||
+                fvg.Direction != opposingDirection ||
+                !string.Equals(
+                    fvg.SymbolName,
+                    symbolName,
+                    StringComparison.Ordinal))
+            {
+                continue;
+            }
+
+            // Ignore malformed price zones.
+            if (double.IsNaN(fvg.LowerPrice) ||
+                double.IsInfinity(fvg.LowerPrice) ||
+                double.IsNaN(fvg.UpperPrice) ||
+                double.IsInfinity(fvg.UpperPrice) ||
+                fvg.LowerPrice > fvg.UpperPrice)
+            {
+                continue;
+            }
+
+            // Inclusive overlap: touching boundaries count.
+            bool overlaps =
+                fvg.LowerPrice <= rangeHigh &&
+                fvg.UpperPrice >= rangeLow;
+
+            if (overlaps)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void UpdateDashboardTrappedOrderflowCell(
+        string symbolName,
+        TimeFrame primaryTimeFrame)
+    {
+        string key =
+            $"{symbolName}|{primaryTimeFrame.Name}";
+
+        if (!_dashboardTrappedOrderflowTexts.TryGetValue(
+                key,
+                out TextBlock textBlock))
+        {
+            return;
+        }
+
+        bool hasOpposingOverlap;
+        string displayText;
+
+        bool hasValidPrimary =
+            TryGetTrappedOrderflowResult(
+                symbolName,
+                primaryTimeFrame,
+                out hasOpposingOverlap,
+                out displayText);
+
+        if (!hasValidPrimary)
+        {
+            textBlock.Text = "—";
+            textBlock.ForegroundColor = Color.LightGray;
+            textBlock.BackgroundColor =
+                Color.FromHex("#0F0F0F");
+
+            return;
+        }
+
+        textBlock.Text = displayText;
+        textBlock.ForegroundColor = Color.White;
+        textBlock.FontWeight = FontWeight.Bold;
+
+        if (hasOpposingOverlap)
+        {
+            textBlock.BackgroundColor =
+                Color.FromArgb(255, 150, 50, 55);
+        }
+        else
+        {
+            textBlock.BackgroundColor =
+                Color.FromArgb(255, 35, 125, 70);
+        }
     }
     
     private void AddDashboardPriceAlertCell(
@@ -8430,6 +8662,8 @@ public partial class CustomFVGsDetectorEngine : Robot
         _dashboardSpreadTexts.Clear();
         _dashboardBiasAlignmentTexts.Clear();
 
+        _dashboardTrappedOrderflowTexts.Clear();
+
         Grid newDashboardGrid =
             new Grid(
                 symbols.Count,
@@ -8509,7 +8743,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             // Trapped Orderflow Cell for M1-W1 will be Replaced Here
             AddDashboardTrappedOrderflowCell(
                 rowGrid, 0, 6,
-                symbolName);
+                symbolName,
+                TimeFrame.Monthly);
 
             AddDashboardTradeEntryCell(
                 rowGrid, 0, 7,
@@ -8544,7 +8779,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             // Trapped Orderflow Cell for W1-D1 will be Replaced Here
             AddDashboardTrappedOrderflowCell(
                 rowGrid, 0, 12,
-                symbolName);
+                symbolName,
+                TimeFrame.Weekly);
 
             AddDashboardFvgButton(
                 rowGrid, 0, 13,
@@ -8584,7 +8820,8 @@ public partial class CustomFVGsDetectorEngine : Robot
             // Trapped Orderflow Cell for D1-4H will be Replaced Here
             AddDashboardTrappedOrderflowCell(
                 rowGrid, 0, 19,
-                symbolName);
+                symbolName,
+                TimeFrame.Daily);
 
             AddDashboardFvgButton(
                 rowGrid, 0, 20,
@@ -9830,6 +10067,88 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
 
         // -------------------------------------------------
+        // TRAPPED ORDERFLOW SORTING
+        // -------------------------------------------------
+
+        if (sortColumn == DashboardSortColumn.Trapped_Orderflow_M1_W1 ||
+            sortColumn == DashboardSortColumn.Trapped_Orderflow_W1_D1 ||
+            sortColumn == DashboardSortColumn.Trapped_Orderflow_D1_4H)
+        {
+            TimeFrame primaryTimeFrame;
+
+            if (sortColumn == DashboardSortColumn.Trapped_Orderflow_M1_W1)
+                primaryTimeFrame = TimeFrame.Monthly;
+            else if (sortColumn == DashboardSortColumn.Trapped_Orderflow_W1_D1)
+                primaryTimeFrame = TimeFrame.Weekly;
+            else
+                primaryTimeFrame = TimeFrame.Daily;
+
+            Dictionary<string, int> trappedRankBySymbol =
+                new Dictionary<string, int>();
+
+            Dictionary<string, int> trappedWatchlistOrder =
+                new Dictionary<string, int>();
+
+            for (int i = 0;
+                 i < _dashboardWatchlistSymbols.Count;
+                 i++)
+            {
+                string symbolName =
+                    _dashboardWatchlistSymbols[i];
+
+                trappedWatchlistOrder[symbolName] = i;
+
+                bool hasOpposingOverlap;
+                string displayText;
+
+                bool hasValidPrimary =
+                    TryGetTrappedOrderflowResult(
+                        symbolName,
+                        primaryTimeFrame,
+                        out hasOpposingOverlap,
+                        out displayText);
+
+                int rank;
+
+                if (!hasValidPrimary)
+                {
+                    // No valid primary FVG or no ERL target.
+                    rank = 2;
+                }
+                else if (hasOpposingOverlap)
+                {
+                    // Red cells.
+                    rank = 1;
+                }
+                else
+                {
+                    // Green cells.
+                    rank = 0;
+                }
+
+                trappedRankBySymbol[symbolName] = rank;
+            }
+
+            sortedSymbols.Sort((symbolA, symbolB) =>
+            {
+                int rankResult =
+                    trappedRankBySymbol[symbolA].CompareTo(
+                        trappedRankBySymbol[symbolB]);
+
+                if (rankResult != 0)
+                    return rankResult;
+
+                // Preserve original Watchlist order within each group.
+                return trappedWatchlistOrder[symbolA].CompareTo(
+                    trappedWatchlistOrder[symbolB]);
+            });
+
+            RebuildDashboardRows(sortedSymbols);
+
+            return;
+        }
+
+        // -------------------------------------------------
         // MARKET STRUCTURE + BIAS ALIGNMENT SORTING
         // -------------------------------------------------
 
@@ -10491,6 +10810,22 @@ public partial class CustomFVGsDetectorEngine : Robot
             UpdateDashboardBiasAlignmentCell(
                 symbolName,
                 "D1-4H");
+        }
+
+        // Update the three Trapped Orderflow columns.
+        foreach (string symbolName in _dashboardWatchlistSymbols)
+        {
+            UpdateDashboardTrappedOrderflowCell(
+                symbolName,
+                TimeFrame.Monthly);
+
+            UpdateDashboardTrappedOrderflowCell(
+                symbolName,
+                TimeFrame.Weekly);
+
+            UpdateDashboardTrappedOrderflowCell(
+                symbolName,
+                TimeFrame.Daily);
         }
     }
 
