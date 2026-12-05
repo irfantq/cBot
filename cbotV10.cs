@@ -977,7 +977,17 @@ public partial class CustomFVGsDetectorEngine : Robot
 
         Print(
             $"FVG EMAIL QUEUE READY | " +
-            $"Total=0 | Accepted=0 | Pending=0 | FailedAttempts=0");
+            $"Total={_totalFvgEmailsQueued} | " +
+            $"Submitted={_emailSubmittedCount} | " +
+            $"Pending={_fvgEmailQueue.Count} | " +
+            $"NeedsReview={_emailFailedAttemptCount}");
+
+        Print(
+            $"TRADE ENTRY EMAIL QUEUE READY | " +
+            $"Total={_totalTradeEntryEmailsQueued} | " +
+            $"Submitted={_tradeEntryEmailSubmittedCount} | " +
+            $"Pending={_tradeEntryEmailQueue.Count} | " +
+            $"NeedsReview={_tradeEntryEmailFailedAttemptCount}");
 
         Print(
             $"FVG ENGINE READY | " +
@@ -2840,6 +2850,29 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             _totalFvgEmailsQueued = _fvgEmailQueue.Count;
 
+            // Rebuild FVG email statistics from persistent records.
+            _emailAttemptCount = 0;
+            _emailSubmittedCount = 0;
+            _emailFailedAttemptCount = 0;
+            _totalFvgEmailsQueued = _fvgEmailQueueRecords.Count;
+
+            foreach (EmailQueueRecord record in _fvgEmailQueueRecords.Values)
+            {
+                _emailAttemptCount += record.Attempts;
+
+                if (record.Status == EmailQueueStatus.Submitted)
+                    _emailSubmittedCount++;
+
+                if (record.Status == EmailQueueStatus.Failed ||
+                    record.Status == EmailQueueStatus.NeedsReview)
+                {
+                    _emailFailedAttemptCount++;
+                }
+            }
+
+            _lastLoggedPendingCount = _fvgEmailQueue.Count;
+
+
             // Restore Trade Entry queue records in their original order.
             List<EmailQueueRecord> tradeEntryPending =
                 new List<EmailQueueRecord>();
@@ -2876,6 +2909,33 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             _totalTradeEntryEmailsQueued =
                 _tradeEntryEmailQueue.Count;
+
+            // Rebuild Trade Entry email statistics from persistent records.
+            _tradeEntryEmailAttemptCount = 0;
+            _tradeEntryEmailSubmittedCount = 0;
+            _tradeEntryEmailFailedAttemptCount = 0;
+
+            _totalTradeEntryEmailsQueued =
+                _tradeEntryEmailQueueRecords.Count;
+
+            foreach (EmailQueueRecord record
+                     in _tradeEntryEmailQueueRecords.Values)
+            {
+                _tradeEntryEmailAttemptCount += record.Attempts;
+
+                if (record.Status == EmailQueueStatus.Submitted)
+                    _tradeEntryEmailSubmittedCount++;
+
+                if (record.Status == EmailQueueStatus.Failed ||
+                    record.Status == EmailQueueStatus.NeedsReview)
+                {
+                    _tradeEntryEmailFailedAttemptCount++;
+                }
+            }
+
+            _lastLoggedPendingTradeEntryEmailCount =
+                _tradeEntryEmailQueue.Count;
+
 
             Print(
                 $"PERSISTENT EMAIL QUEUES RESTORED | " +
