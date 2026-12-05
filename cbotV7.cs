@@ -889,6 +889,20 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
+        // Stage 6: Restore persistent email queue state.
+        // This must happen before normal startup processing begins.
+        LoadPersistentEmailQueues();
+
+        if (_storageRecoveryFailed || _storageWriteFailed)
+        {
+            Print(
+                "STARTUP ABORTED | " +
+                "Persistent email queues could not be safely recovered.");
+
+            Stop();
+            return;
+        }
+
         RemoveInvalidFvgRecordsFromRegistry();
 
         RebuildLatestTriggeredPriceAlertCache();
@@ -2562,6 +2576,320 @@ public partial class CustomFVGsDetectorEngine : Robot
             TradeEntryEmailQueueFilePath,
             _tradeEntryEmailQueueRecords,
             "Trade Entry Email Queue");
+    }
+
+    private string EncodeEmailPayloadField(string value)
+    {
+        return Convert.ToBase64String(
+            System.Text.Encoding.UTF8.GetBytes(value ?? ""));
+    }
+
+    private string DecodeEmailPayloadField(string value)
+    {
+        return System.Text.Encoding.UTF8.GetString(
+            Convert.FromBase64String(value));
+    }
+
+    private string SerializeFvgEmailPayload(FvgFormation fvg)
+    {
+        string[] fields =
+        {
+            fvg.SymbolName,
+            fvg.TimeFrame.Name,
+            fvg.Direction.ToString(),
+            fvg.FirstCandleOpenTime.ToUniversalTime().ToString("O"),
+            fvg.MiddleCandleOpenTime.ToUniversalTime().ToString("O"),
+            fvg.ThirdCandleOpenTime.ToUniversalTime().ToString("O"),
+            fvg.FirstCandleCloseTime.ToUniversalTime().ToString("O"),
+            fvg.MiddleCandleCloseTime.ToUniversalTime().ToString("O"),
+            fvg.ThirdCandleCloseTime.ToUniversalTime().ToString("O"),
+            fvg.LowerPrice.ToString("R",
+                System.Globalization.CultureInfo.InvariantCulture),
+            fvg.UpperPrice.ToString("R",
+                System.Globalization.CultureInfo.InvariantCulture),
+            fvg.FirstCandleHigh.ToString("R",
+                System.Globalization.CultureInfo.InvariantCulture),
+            fvg.FirstCandleLow.ToString("R",
+                System.Globalization.CultureInfo.InvariantCulture),
+            fvg.ThirdCandleHigh.ToString("R",
+                System.Globalization.CultureInfo.InvariantCulture),
+            fvg.ThirdCandleLow.ToString("R",
+                System.Globalization.CultureInfo.InvariantCulture)
+        };
+
+        for (int i = 0; i < fields.Length; i++)
+            fields[i] = EncodeEmailPayloadField(fields[i]);
+
+        return string.Join("|", fields);
+    }
+
+    private FvgFormation DeserializeFvgEmailPayload(string payload)
+    {
+        string[] fields = payload.Split('|');
+
+        if (fields.Length != 15)
+            throw new InvalidDataException(
+                "Invalid FVG email payload field count.");
+
+        for (int i = 0; i < fields.Length; i++)
+            fields[i] = DecodeEmailPayloadField(fields[i]);
+
+        var culture =
+            System.Globalization.CultureInfo.InvariantCulture;
+
+        return new FvgFormation
+        {
+            SymbolName = fields[0],
+            TimeFrame = TimeFrame.Parse(fields[1]),
+            Direction = Enum.Parse<FvgDirection>(fields[2]),
+            FirstCandleOpenTime = DateTime.Parse(fields[3], culture,
+                System.Globalization.DateTimeStyles.RoundtripKind),
+            MiddleCandleOpenTime = DateTime.Parse(fields[4], culture,
+                System.Globalization.DateTimeStyles.RoundtripKind),
+            ThirdCandleOpenTime = DateTime.Parse(fields[5], culture,
+                System.Globalization.DateTimeStyles.RoundtripKind),
+            FirstCandleCloseTime = DateTime.Parse(fields[6], culture,
+                System.Globalization.DateTimeStyles.RoundtripKind),
+            MiddleCandleCloseTime = DateTime.Parse(fields[7], culture,
+                System.Globalization.DateTimeStyles.RoundtripKind),
+            ThirdCandleCloseTime = DateTime.Parse(fields[8], culture,
+                System.Globalization.DateTimeStyles.RoundtripKind),
+            LowerPrice = double.Parse(fields[9], culture),
+            UpperPrice = double.Parse(fields[10], culture),
+            FirstCandleHigh = double.Parse(fields[11], culture),
+            FirstCandleLow = double.Parse(fields[12], culture),
+            ThirdCandleHigh = double.Parse(fields[13], culture),
+            ThirdCandleLow = double.Parse(fields[14], culture)
+        };
+    }
+
+    private string SerializeTradeEntryEmailPayload(
+        TradeEntrySignal signal)
+    {
+        string[] fields =
+        {
+            signal.LtfFvgKey,
+            signal.HtfFvgKey,
+            signal.TriggerTime.ToUniversalTime().ToString("O")
+        };
+
+        for (int i = 0; i < fields.Length; i++)
+            fields[i] = EncodeEmailPayloadField(fields[i]);
+
+        return string.Join("|", fields);
+    }
+
+    private TradeEntrySignal DeserializeTradeEntryEmailPayload(
+        string payload)
+    {
+        string[] fields = payload.Split('|');
+
+        if (fields.Length != 3)
+            throw new InvalidDataException(
+                "Invalid Trade Entry email payload field count.");
+
+        for (int i = 0; i < fields.Length; i++)
+            fields[i] = DecodeEmailPayloadField(fields[i]);
+
+        return new TradeEntrySignal
+        {
+            LtfFvgKey = fields[0],
+            HtfFvgKey = fields[1],
+            TriggerTime = DateTime.Parse(
+                fields[2],
+                System.Globalization.CultureInfo.InvariantCulture,
+                System.Globalization.DateTimeStyles.RoundtripKind)
+        };
+    }
+
+    private void LoadEmailQueueRecords(
+        string filePath,
+        Dictionary<string, EmailQueueRecord> records,
+        string description)
+    {
+        string[] lines = ReadStorageLinesWithBackup(
+            filePath,
+            IsValidEmailQueueLines,
+            description);
+
+        records.Clear();
+
+        bool recoveredInterruptedSend = false;
+
+        foreach (string line in lines)
+        {
+            if (string.IsNullOrWhiteSpace(line))
+                continue;
+
+            string[] parts = line.Split('|');
+
+            string key = DecodeEmailPayloadField(parts[0]);
+            string payload = DecodeEmailPayloadField(parts[5]);
+
+            EmailQueueRecord record = new EmailQueueRecord
+            {
+                Key = key,
+                Status = Enum.Parse<EmailQueueStatus>(parts[1]),
+                Attempts = int.Parse(
+                    parts[2],
+                    System.Globalization.CultureInfo.InvariantCulture),
+                CreatedUtc = DateTime.Parse(
+                    parts[3],
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.RoundtripKind),
+                UpdatedUtc = DateTime.Parse(
+                    parts[4],
+                    System.Globalization.CultureInfo.InvariantCulture,
+                    System.Globalization.DateTimeStyles.RoundtripKind),
+                Payload = payload
+            };
+
+            if (records.ContainsKey(key))
+            {
+                throw new InvalidDataException(
+                    $"{description}: Duplicate email key: {key}");
+            }
+
+            // An interrupted send may already have reached the
+            // recipient's mail system. Never automatically resend it.
+            if (record.Status == EmailQueueStatus.Sending)
+            {
+                record.Status = EmailQueueStatus.NeedsReview;
+                record.UpdatedUtc = DateTime.UtcNow;
+                recoveredInterruptedSend = true;
+
+                Print(
+                    $"EMAIL RECOVERY | " +
+                    $"Status=NeedsReview | " +
+                    $"File={description} | Key={key}");
+            }
+
+            records.Add(key, record);
+        }
+
+        // Persist the recovery decision before allowing normal operation.
+        if (recoveredInterruptedSend)
+        {
+            bool saved;
+
+            if (description == "FVG Email Queue")
+                saved = SaveFvgEmailQueueRecords();
+            else
+                saved = SaveTradeEntryEmailQueueRecords();
+
+            if (!saved)
+            {
+                throw new InvalidDataException(
+                    $"{description}: Could not save interrupted-send recovery.");
+            }
+        }
+
+        Print(
+            $"EMAIL QUEUE LOADED | " +
+            $"File={description} | Records={records.Count}");
+    }
+
+    private void LoadPersistentEmailQueues()
+    {
+        try
+        {
+            LoadEmailQueueRecords(
+                FvgEmailQueueFilePath,
+                _fvgEmailQueueRecords,
+                "FVG Email Queue");
+
+            LoadEmailQueueRecords(
+                TradeEntryEmailQueueFilePath,
+                _tradeEntryEmailQueueRecords,
+                "Trade Entry Email Queue");
+
+            // Restore FVG queue records in their original creation order.
+            List<EmailQueueRecord> fvgPending =
+                new List<EmailQueueRecord>();
+
+            foreach (EmailQueueRecord record
+                     in _fvgEmailQueueRecords.Values)
+            {
+                if (record.Status == EmailQueueStatus.Pending)
+                    fvgPending.Add(record);
+
+                if (record.Status == EmailQueueStatus.Submitted)
+                    _submittedFvgEmailKeys.Add(record.Key);
+            }
+
+            fvgPending.Sort((a, b) =>
+                a.CreatedUtc.CompareTo(b.CreatedUtc));
+
+            foreach (EmailQueueRecord record in fvgPending)
+            {
+                FvgFormation fvg =
+                    DeserializeFvgEmailPayload(record.Payload);
+
+                if (fvg.Key != record.Key)
+                {
+                    throw new InvalidDataException(
+                        "Restored FVG email key does not match its payload.");
+                }
+
+                _fvgEmailQueue.Enqueue(fvg);
+                _queuedFvgEmailKeys.Add(record.Key);
+                _emailAttemptsByFvg[record.Key] = record.Attempts;
+            }
+
+            _totalFvgEmailsQueued = _fvgEmailQueue.Count;
+
+            // Restore Trade Entry queue records in their original order.
+            List<EmailQueueRecord> tradeEntryPending =
+                new List<EmailQueueRecord>();
+
+            foreach (EmailQueueRecord record
+                     in _tradeEntryEmailQueueRecords.Values)
+            {
+                if (record.Status == EmailQueueStatus.Pending)
+                    tradeEntryPending.Add(record);
+
+                if (record.Status == EmailQueueStatus.Submitted)
+                    _submittedTradeEntryEmailKeys.Add(record.Key);
+            }
+
+            tradeEntryPending.Sort((a, b) =>
+                a.CreatedUtc.CompareTo(b.CreatedUtc));
+
+            foreach (EmailQueueRecord record in tradeEntryPending)
+            {
+                TradeEntrySignal signal =
+                    DeserializeTradeEntryEmailPayload(record.Payload);
+
+                if (signal.Key != record.Key)
+                {
+                    throw new InvalidDataException(
+                        "Restored Trade Entry email key does not match its payload.");
+                }
+
+                _tradeEntryEmailQueue.Enqueue(signal);
+                _queuedTradeEntryEmailKeys.Add(record.Key);
+                _tradeEntryEmailAttempts[record.Key] =
+                    record.Attempts;
+            }
+
+            _totalTradeEntryEmailsQueued =
+                _tradeEntryEmailQueue.Count;
+
+            Print(
+                $"PERSISTENT EMAIL QUEUES RESTORED | " +
+                $"FVG Pending={_fvgEmailQueue.Count} | " +
+                $"FVG Submitted={_submittedFvgEmailKeys.Count} | " +
+                $"Trade Entry Pending={_tradeEntryEmailQueue.Count} | " +
+                $"Trade Entry Submitted={_submittedTradeEntryEmailKeys.Count}");
+        }
+        catch (Exception ex)
+        {
+            _storageRecoveryFailed = true;
+
+            Print(
+                "EMAIL QUEUE RECOVERY FAILED | " +
+                $"Error={ex}");
+        }
     }
 
     // Load the main file if valid. Otherwise, attempt recovery
