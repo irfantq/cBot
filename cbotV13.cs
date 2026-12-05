@@ -682,6 +682,13 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private const int DashboardUpdateIntervalSeconds = 1;
 
+    // Spread is informational only.
+    // Refresh it once every 15 seconds.
+    private DateTime _lastDashboardSpreadUpdateTime =
+        DateTime.MinValue;
+
+    private const int DashboardSpreadUpdateIntervalSeconds = 30;
+
     // -------------------------------------------------
     // STAGE 6: PERSISTENT EMAIL QUEUE RECORDS
     // -------------------------------------------------
@@ -1830,6 +1837,8 @@ public partial class CustomFVGsDetectorEngine : Robot
                     }
                 }
 
+                bool processedAnyClosedBars = false;
+
                 for (int thirdCandleIndex = startIndex;
                      thirdCandleIndex <= lastClosedIndex;
                      thirdCandleIndex++)
@@ -1915,9 +1924,14 @@ public partial class CustomFVGsDetectorEngine : Robot
 
                     _lastProcessedBarTimes[seriesKey] =
                         closedCandleTime;
+
+                    processedAnyClosedBars = true;
                 }
 
-                SaveFvgCheckpoints();
+                if (processedAnyClosedBars)
+                {
+                    SaveFvgCheckpoints();
+                }
 
             }
             catch (Exception ex)
@@ -10566,6 +10580,19 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private void UpdateFvgDashboard()
     {
+        // Spread is informational only, and does not need
+        // to be recalculated on every Dashboard refresh.
+        if (Server.Time - _lastDashboardSpreadUpdateTime >=
+            TimeSpan.FromSeconds(
+                DashboardSpreadUpdateIntervalSeconds))
+        {
+            _lastDashboardSpreadUpdateTime =
+                Server.Time;
+
+            UpdateDashboardSpreadValues();
+        }
+
+
         foreach (KeyValuePair<string, Button> cell
                  in _dashboardFvgButtons)
         {
@@ -10579,8 +10606,6 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             string symbolName = parts[0];
             string timeframeName = parts[1];
-
-            UpdateDashboardSpreadValues();
 
             TimeFrame timeFrame;
 
