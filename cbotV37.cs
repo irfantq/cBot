@@ -500,7 +500,7 @@ public partial class CustomFVGsDetectorEngine : Robot
 
     private readonly Dictionary<string, TradeEntrySignal>
         _tradeEntrySignals = new Dictionary<string, TradeEntrySignal>();
-        
+
 
     public sealed class PossibleCandidateSignal
     {
@@ -6648,7 +6648,8 @@ public partial class CustomFVGsDetectorEngine : Robot
     }
 
     private List<FvgRecord> FindMatchingTriggeredHtfFvgs(
-        FvgFormation ltfFvg)
+        FvgFormation ltfFvg,
+        bool isPossibleCandidate)
     {
         List<FvgRecord> matches =
             new List<FvgRecord>();
@@ -6696,7 +6697,11 @@ public partial class CustomFVGsDetectorEngine : Robot
 
             // Each individual HTF FVG gets its own
             // first Trade Entry opportunity.
-            if (_tradeEntrySignals.ContainsKey(record.Key))
+            bool alreadyExists = isPossibleCandidate
+                ? _possibleCandidateSignals.ContainsKey(record.Key)
+                : _tradeEntrySignals.ContainsKey(record.Key);
+
+            if (alreadyExists)
                 continue;
 
             FvgFormation htfFvg =
@@ -6730,8 +6735,11 @@ public partial class CustomFVGsDetectorEngine : Robot
                 continue;
             }
 
-            if (!IsLtfMarketStructureEligible(ltfFvg))
+            if (!isPossibleCandidate &&
+                !IsLtfMarketStructureEligible(ltfFvg))
+            {
                 continue;
+            }
 
             if (!IsTradeEntryTpTargetStillValid(
                     record,
@@ -6761,7 +6769,9 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
 
         List<FvgRecord> matchingHtfRecords =
-            FindMatchingTriggeredHtfFvgs(ltfFvg);
+            FindMatchingTriggeredHtfFvgs(
+                ltfFvg,
+                false);
 
         if (matchingHtfRecords.Count == 0)
             return;
