@@ -10723,7 +10723,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-
+                
         if (sortColumn == DashboardSortColumn.LTF_Trade_Entry_D1 ||
             sortColumn == DashboardSortColumn.LTF_Trade_Entry_4H ||
             sortColumn == DashboardSortColumn.LTF_Trade_Entry_1H)
@@ -10737,29 +10737,31 @@ public partial class CustomFVGsDetectorEngine : Robot
             else
                 ltfTimeFrame = TimeFrame.Hour;
 
+            Dictionary<string, TradeEntrySignal> signalBySymbol =
+                new Dictionary<string, TradeEntrySignal>();
 
             Dictionary<string, int> teWatchlistOrder =
                 new Dictionary<string, int>();
 
+            // Retrieve each symbol's latest Trade Entry only once.
             for (int i = 0;
                  i < _dashboardWatchlistSymbols.Count;
                  i++)
             {
-                teWatchlistOrder[
-                    _dashboardWatchlistSymbols[i]] = i;
+                string symbolName = _dashboardWatchlistSymbols[i];
+
+                teWatchlistOrder[symbolName] = i;
+
+                signalBySymbol[symbolName] =
+                    FindLatestTradeEntrySignal(
+                        symbolName,
+                        ltfTimeFrame);
             }
 
             sortedSymbols.Sort((symbolA, symbolB) =>
             {
-                TradeEntrySignal signalA =
-                    FindLatestTradeEntrySignal(
-                        symbolA,
-                        ltfTimeFrame);
-
-                TradeEntrySignal signalB =
-                    FindLatestTradeEntrySignal(
-                        symbolB,
-                        ltfTimeFrame);
+                TradeEntrySignal signalA = signalBySymbol[symbolA];
+                TradeEntrySignal signalB = signalBySymbol[symbolB];
 
                 // Symbols without a TE go last.
                 if (signalA == null && signalB == null)
@@ -10788,6 +10790,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             RebuildDashboardRows(sortedSymbols);
             return;
         }
+
 
         if (sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_M1 ||
             sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_W1 ||
