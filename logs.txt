@@ -1,0 +1,615 @@
+06/12/2026 14:45:11.508 | Info | CBot instance [Custom FVGs Detector Engine, SOLUSD, Month1] started.
+06/12/2026 14:45:13.961 | Info | Custom FVG Detector Engine starting...
+06/12/2026 14:46:08.523 | Info | FVG: Loaded 180 symbol/timeframe series.
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Monthly | ProcessedBars=22 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Weekly | ProcessedBars=94 | Bias=Bullish | LastCHoCH=2026-03-15 21:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Daily | ProcessedBars=469 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour4 | ProcessedBars=1345 | Bias=Bullish | LastCHoCH=2026-11-27 14:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=DXY.cash | Timeframe=Hour | ProcessedBars=1615 | Bias=Bearish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-03-28 22:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-11-15 22:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Daily | ProcessedBars=1607 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 02:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDJPY | Timeframe=Hour | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-10-30 21:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-03-29 21:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Daily | ProcessedBars=1700 | Bias=Bullish | LastCHoCH=2026-11-06 22:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCAD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-06-30 21:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-06-21 21:00:00
+06/12/2026 14:46:08.539 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Daily | ProcessedBars=1440 | Bias=Bullish | LastCHoCH=2026-11-11 22:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour4 | ProcessedBars=1279 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USDCHF | Timeframe=Hour | ProcessedBars=1612 | Bias=Bearish | LastCHoCH=2026-12-04 15:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Weekly | ProcessedBars=776 | Bias=Bearish | LastCHoCH=2026-03-15 21:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Daily | ProcessedBars=1430 | Bias=Bearish | LastCHoCH=2026-09-14 21:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour4 | ProcessedBars=1222 | Bias=Bearish | LastCHoCH=2026-11-27 14:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURUSD | Timeframe=Hour | ProcessedBars=1383 | Bias=Bullish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Monthly | ProcessedBars=313 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Weekly | ProcessedBars=778 | Bias=Bearish | LastCHoCH=2026-09-27 21:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Daily | ProcessedBars=1474 | Bias=Bearish | LastCHoCH=2026-11-12 22:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour4 | ProcessedBars=1471 | Bias=Bearish | LastCHoCH=2026-11-27 22:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPUSD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Daily | ProcessedBars=1470 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour4 | ProcessedBars=1453 | Bias=Bearish | LastCHoCH=2026-11-30 10:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDUSD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-03 05:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=None
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+06/12/2026 14:46:08.555 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Daily | ProcessedBars=1605 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-11-30 02:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDUSD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 03:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-02-28 22:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Daily | ProcessedBars=1452 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour4 | ProcessedBars=1352 | Bias=Bearish | LastCHoCH=2026-12-03 02:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURJPY | Timeframe=Hour | ProcessedBars=1919 | Bias=Bullish | LastCHoCH=2026-12-04 02:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-05-30 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-09-13 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Daily | ProcessedBars=1579 | Bias=Bearish | LastCHoCH=2026-11-13 22:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-03 06:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPJPY | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-03 16:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-11-30 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-08-02 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Daily | ProcessedBars=1582 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDJPY | Timeframe=Hour | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+06/12/2026 14:46:08.570 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-11-06 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bearish | LastCHoCH=2026-11-30 14:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDJPY | Timeframe=Hour | ProcessedBars=1527 | Bias=Bearish | LastCHoCH=2026-12-04 03:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-01-31 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-06-21 21:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Daily | ProcessedBars=1693 | Bias=Bullish | LastCHoCH=2026-11-25 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-11-24 10:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADJPY | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2021-04-30 21:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-11-16 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bearish | LastCHoCH=2026-11-27 18:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CHFJPY | Timeframe=Hour | ProcessedBars=1527 | Bias=Bearish | LastCHoCH=2026-12-02 14:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-07-30 21:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-11-27 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour4 | ProcessedBars=1338 | Bias=Bullish | LastCHoCH=2026-12-03 10:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURGBP | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-04 04:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-10-30 21:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-11-22 22:00:00
+06/12/2026 14:46:08.586 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Daily | ProcessedBars=1607 | Bias=Bearish | LastCHoCH=2026-12-01 22:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURAUD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-11-30 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Daily | ProcessedBars=1465 | Bias=Bullish | LastCHoCH=2026-10-15 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour4 | ProcessedBars=1432 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPAUD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-04-30 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-07-19 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bearish | LastCHoCH=2026-11-11 14:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCAD | Timeframe=Hour | ProcessedBars=1527 | Bias=Bearish | LastCHoCH=2026-12-04 11:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2023-04-30 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-09-06 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-11-19 22:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bearish | LastCHoCH=2026-12-02 18:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCAD | Timeframe=Hour | ProcessedBars=1527 | Bias=Bearish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2025-09-30 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-09-30 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCAD | Timeframe=Hour | ProcessedBars=1527 | Bias=Bearish | LastCHoCH=2026-12-04 03:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2024-12-30 22:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-10-18 21:00:00
+06/12/2026 14:46:08.601 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Daily | ProcessedBars=1440 | Bias=Bearish | LastCHoCH=2026-10-01 21:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour4 | ProcessedBars=1279 | Bias=Bearish | LastCHoCH=2026-11-30 06:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCAD | Timeframe=Hour | ProcessedBars=1611 | Bias=Bearish | LastCHoCH=2026-12-04 07:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-09-30 21:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-09-21 21:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bullish | LastCHoCH=2026-12-01 14:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURCHF | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-04 00:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-06-14 21:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Daily | ProcessedBars=1739 | Bias=Bearish | LastCHoCH=2026-11-25 22:00:00
+06/12/2026 14:46:08.617 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour4 | ProcessedBars=10404 | Bias=Bullish | LastCHoCH=2026-11-27 06:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPCHF | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-04 00:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-01-31 22:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-10-15 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDCHF | Timeframe=Hour | ProcessedBars=1527 | Bias=Bearish | LastCHoCH=2026-12-04 04:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-07-30 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-09-20 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Daily | ProcessedBars=1436 | Bias=Bearish | LastCHoCH=2026-10-29 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bullish | LastCHoCH=2026-11-27 02:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=NZDCHF | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-04 02:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2026-08-31 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-07-19 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Daily | ProcessedBars=1436 | Bias=Bullish | LastCHoCH=2026-12-01 22:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bullish | LastCHoCH=2026-11-27 10:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=CADCHF | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-04 09:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bearish | LastCHoCH=2026-05-30 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-05-31 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Daily | ProcessedBars=1436 | Bias=Bullish | LastCHoCH=2026-11-03 22:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bullish | LastCHoCH=2026-12-03 14:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=EURNZD | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-03 07:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2024-07-30 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bullish | LastCHoCH=2026-06-28 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Daily | ProcessedBars=1436 | Bias=Bullish | LastCHoCH=2026-10-28 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour4 | ProcessedBars=1258 | Bias=Bullish | LastCHoCH=2026-12-03 14:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GBPNZD | Timeframe=Hour | ProcessedBars=1527 | Bias=Bullish | LastCHoCH=2026-12-04 09:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Monthly | ProcessedBars=78 | Bias=Bullish | LastCHoCH=2022-05-30 21:00:00
+06/12/2026 14:46:08.633 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Weekly | ProcessedBars=348 | Bias=Bearish | LastCHoCH=2026-11-15 22:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Daily | ProcessedBars=1422 | Bias=Bearish | LastCHoCH=2026-11-10 22:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour4 | ProcessedBars=1169 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=AUDNZD | Timeframe=Hour | ProcessedBars=1199 | Bias=Bearish | LastCHoCH=2026-12-04 04:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-06-30 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Weekly | ProcessedBars=433 | Bias=Bearish | LastCHoCH=2026-11-08 22:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Daily | ProcessedBars=1454 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour4 | ProcessedBars=1389 | Bias=Bearish | LastCHoCH=2026-12-03 10:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US500.cash | Timeframe=Hour | ProcessedBars=1989 | Bias=Bearish | LastCHoCH=2026-12-03 00:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bearish | LastCHoCH=2026-11-30 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Weekly | ProcessedBars=433 | Bias=Bearish | LastCHoCH=2026-11-01 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Daily | ProcessedBars=1438 | Bias=Bearish | LastCHoCH=2026-10-14 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour4 | ProcessedBars=1289 | Bias=Bearish | LastCHoCH=2026-12-04 06:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US100.cash | Timeframe=Hour | ProcessedBars=1600 | Bias=Bearish | LastCHoCH=2026-12-04 03:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-07-30 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Weekly | ProcessedBars=432 | Bias=Bearish | LastCHoCH=2026-10-04 21:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Daily | ProcessedBars=1684 | Bias=Bearish | LastCHoCH=2026-11-05 22:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 14:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=US30.cash | Timeframe=Hour | ProcessedBars=1999 | Bias=Bearish | LastCHoCH=2026-12-04 20:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Monthly | ProcessedBars=101 | Bias=Bullish | LastCHoCH=2023-01-31 22:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Weekly | ProcessedBars=433 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+06/12/2026 14:46:08.648 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Daily | ProcessedBars=1663 | Bias=Bullish | LastCHoCH=2026-11-27 22:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-11-27 06:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=GER40.cash | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 12:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Weekly | ProcessedBars=343 | Bias=Bearish | LastCHoCH=2026-06-28 21:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Daily | ProcessedBars=2895 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour4 | ProcessedBars=10190 | Bias=Bullish | LastCHoCH=2026-12-03 10:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAUUSD | Timeframe=Hour | ProcessedBars=1165 | Bias=Bullish | LastCHoCH=2026-12-04 17:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Monthly | ProcessedBars=77 | Bias=Bearish | LastCHoCH=2026-06-30 21:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Weekly | ProcessedBars=343 | Bias=Bearish | LastCHoCH=2026-06-07 21:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Daily | ProcessedBars=1618 | Bias=Bullish | LastCHoCH=2026-12-03 22:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour4 | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-02 18:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=XAGUSD | Timeframe=Hour | ProcessedBars=1999 | Bias=Bullish | LastCHoCH=2026-12-04 17:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Monthly | ProcessedBars=119 | Bias=Bullish | LastCHoCH=2026-03-28 22:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Weekly | ProcessedBars=520 | Bias=Bearish | LastCHoCH=2026-11-22 22:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Daily | ProcessedBars=1444 | Bias=Bearish | LastCHoCH=2026-11-04 22:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour4 | ProcessedBars=1334 | Bias=Bearish | LastCHoCH=2026-12-03 10:00:00
+06/12/2026 14:46:08.664 | Info | MARKET STRUCTURE INITIALIZED | Symbol=USOIL.cash | Timeframe=Hour | ProcessedBars=1781 | Bias=Bearish | LastCHoCH=2026-12-02 17:00:00
+06/12/2026 14:46:08.820 | Info | FVG REGISTRY LOADED | Records=9038 | Skipped=0
+06/12/2026 14:46:09.164 | Info | ERL TARGET WICK MIGRATION COMPLETE | Checked=3834 | CorrectedTargets=0 | SweepStatesReset=0 | Unavailable=70 | RegistrySaved=False
+06/12/2026 14:46:09.242 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+06/12/2026 14:46:09.242 | Info | TRADE ENTRY SIGNALS LOADED | Loaded=24 | Skipped=0
+06/12/2026 14:46:09.242 | Info | EMAIL QUEUE LOADED | File=FVG Email Queue | Records=0
+06/12/2026 14:46:09.242 | Info | EMAIL QUEUE LOADED | File=Trade Entry Email Queue | Records=0
+06/12/2026 14:46:09.242 | Info | PERSISTENT EMAIL QUEUES RESTORED | FVG Pending=0 | FVG Submitted=0 | Trade Entry Pending=0 | Trade Entry Submitted=0
+06/12/2026 14:46:09.648 | Info | FVG SERIES INDEX REBUILT | Series=180 | Records=9038
+06/12/2026 14:46:09.648 | Info | FVG PRICE ALERT OWNERSHIP INDEX REBUILT | AlertIds=914
+06/12/2026 14:46:09.648 | Info | FVG REGISTRY FILE EXISTS | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\fvg_registry.txt | Bytes=3479509
+06/12/2026 14:46:09.664 | Info | FVG CHECKPOINTS LOADED | Loaded=180 | Skipped=0
+06/12/2026 14:46:09.742 | Info | FVG DASHBOARD INITIALIZED | Symbols=36 | Rows=37
+06/12/2026 14:46:09.758 | Info | FVG STARTUP RECONCILIATION MODE | Recovered/missed candles will be registered without email alerts.
+06/12/2026 14:46:09.773 | Info | FVG / TRADE ENTRY: Stage 2 timer started.
+06/12/2026 14:46:09.773 | Info | FVG: Startup initialization completed.
+06/12/2026 14:46:09.773 | Info | FVG EMAIL QUEUE READY | Total=0 | Submitted=0 | Pending=0 | NeedsReview=0
+06/12/2026 14:46:09.773 | Info | TRADE ENTRY EMAIL QUEUE READY | Total=0 | Submitted=0 | Pending=0 | NeedsReview=0
+06/12/2026 14:46:09.773 | Info | FVG ENGINE READY | Series=180 | Reconciliation=ON | EmailAlerts=ON | PriceAlerts=ON
+06/12/2026 14:46:11.242 | Info | FVG HISTORY REVALIDATION COMPLETE | RegistryChanged=False | Records=9038
+06/12/2026 14:46:11.273 | Info | HTF ERL LTF SWEEP RECONSTRUCTION COMPLETE | RegistryChanged=False
+06/12/2026 14:46:11.367 | Info | STORAGE SAVE SUCCESS | File=Trade Entry Signals | Records=24 | Backup=True
+06/12/2026 14:46:11.367 | Info | TRADE ENTRY SIGNALS SAVED | Count=24 | Path=D:\cTrader Data - (Local Storage)\CustomFVGsDetectorEngine\trade_entry_signals.txt
+06/12/2026 14:46:11.367 | Info | TRADE ENTRY REBUILD COMPLETE | RemovedInvalid=0 | ActiveLtfCandidates=1076 | CurrentSignals=24
+06/12/2026 14:46:11.367 | Info | FVG REGISTRY STATUS | Total=9038 | Active=1515 | Mitigated=7523
+06/12/2026 14:46:16.320 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Monthly | FVG=DXY.cash|Monthly|2025-03-31T21:00:00.0000000Z|Bearish
+06/12/2026 14:46:16.320 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Weekly | FVG=DXY.cash|Weekly|2025-03-09T21:00:00.0000000Z|Bearish
+06/12/2026 14:46:16.320 | Info | SLOW TIMER CALLBACK | Duration=5.56s
+06/12/2026 14:46:16.336 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Weekly | Price=158.571 | Error=Price must be higher than current quote of symbol.
+06/12/2026 14:46:17.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-07-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:46:18.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:18.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Weekly | FVG=USDCAD|Weekly|2025-03-23T21:00:00.0000000Z|Bearish
+06/12/2026 14:46:21.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Daily | FVG=USDCAD|Daily|2026-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:21.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Daily | FVG=USDCAD|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:21.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Monthly | FVG=USDCHF|Monthly|2025-04-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:46:22.773 | Info | FVG PRICE ALERT ERROR | Symbol=USDCHF | Timeframe=Weekly | Price=0.82684 | Error=Price must be higher than current quote of symbol.
+06/12/2026 14:46:25.789 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Daily | FVG=USDCHF|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:27.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Weekly | FVG=EURUSD|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:46:27.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Weekly | FVG=EURUSD|Weekly|2025-04-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:46:33.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPUSD | Timeframe=Monthly | FVG=GBPUSD|Monthly|2025-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:46:35.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Monthly | FVG=AUDUSD|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:36.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Weekly | FVG=AUDUSD|Weekly|2025-12-07T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:37.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Daily | FVG=AUDUSD|Daily|2025-12-03T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:37.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Daily | FVG=AUDUSD|Daily|2025-12-04T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:42.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDUSD | Timeframe=Daily | FVG=NZDUSD|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:46:46.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2025-10-05T21:00:00.0000000Z|Bullish
+06/12/2026 14:46:47.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:46:48.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:46:49.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPJPY | Timeframe=Monthly | FVG=GBPJPY|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:54.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Monthly | FVG=AUDJPY|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:46:54.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Monthly | FVG=AUDJPY|Monthly|2026-01-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:00.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-10-05T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:00.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:00.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:02.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:03.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Monthly | FVG=CADJPY|Monthly|2025-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:04.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Weekly | FVG=CADJPY|Weekly|2026-09-06T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:08.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Monthly | FVG=CHFJPY|Monthly|2025-10-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:08.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Monthly | FVG=CHFJPY|Monthly|2026-09-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:09.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Weekly | FVG=CHFJPY|Weekly|2025-10-12T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:10.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:11.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2026-10-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:11.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2026-11-12T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:12.773 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURGBP | Timeframe=Weekly | FVG=EURGBP|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:17.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Weekly | FVG=EURAUD|Weekly|2026-04-12T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:19.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Daily | FVG=EURAUD|Daily|2026-04-07T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:19.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Daily | FVG=EURAUD|Daily|2026-04-08T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:20.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Monthly | FVG=GBPAUD|Monthly|2026-01-31T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:21.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Weekly | FVG=GBPAUD|Weekly|2026-01-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:23.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Daily | FVG=GBPAUD|Daily|2026-01-21T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:23.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Daily | FVG=GBPAUD|Daily|2026-01-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:25.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Monthly | FVG=EURCAD|Monthly|2025-03-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:26.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Weekly | FVG=EURCAD|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:26.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Weekly | FVG=EURCAD|Weekly|2026-10-25T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:31.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Monthly | FVG=AUDCAD|Monthly|2026-01-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:31.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Weekly | FVG=AUDCAD|Weekly|2026-01-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:34.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Daily | FVG=AUDCAD|Daily|2026-01-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:36.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Weekly | FVG=NZDCAD|Weekly|2026-11-01T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:37.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:37.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:38.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Weekly | FVG=EURCHF|Weekly|2026-03-22T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:39.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Monthly | FVG=GBPCHF|Monthly|2026-07-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:40.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Weekly | FVG=GBPCHF|Weekly|2026-07-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:45.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Weekly | FVG=NZDCHF|Weekly|2026-11-01T22:00:00.0000000Z|Bearish
+06/12/2026 14:47:47.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Monthly | FVG=CADCHF|Monthly|2025-06-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:47.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Monthly | FVG=CADCHF|Monthly|2026-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:48.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Weekly | FVG=CADCHF|Weekly|2025-06-29T21:00:00.0000000Z|Bearish
+06/12/2026 14:47:49.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Daily | FVG=CADCHF|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:47:55.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Monthly | FVG=AUDNZD|Monthly|2026-09-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:47:59.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Daily | FVG=AUDNZD|Daily|2026-08-26T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:02.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Monthly | FVG=US500.cash|Monthly|2026-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:02.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Monthly | FVG=US500.cash|Monthly|2026-05-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:03.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Weekly | FVG=US500.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:08.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Monthly | FVG=US100.cash|Monthly|2026-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:09.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Weekly | FVG=US100.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:11.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-04-13T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:14.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Weekly | FVG=US30.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:17.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Daily | FVG=US30.cash|Daily|2026-11-17T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:20.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Weekly | FVG=GER40.cash|Weekly|2026-05-24T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:23.777 | Info | FVG PRICE ALERT ERROR | Symbol=XAUUSD | Timeframe=Monthly | Price=3819.42 | Error=Price must be lower than current quote of symbol.
+06/12/2026 14:48:24.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:24.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2025-09-07T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:25.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:25.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-09-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:26.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-09-02T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:28.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Monthly | FVG=XAGUSD|Monthly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:28.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Monthly | FVG=XAGUSD|Monthly|2025-09-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:29.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:29.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2025-09-07T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:30.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-24T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:30.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-28T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:31.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:31.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-09-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:35.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Monthly | FVG=USOIL.cash|Monthly|2026-03-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:38.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-08-10T21:00:00.0000000Z|Bullish
+06/12/2026 14:48:39.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-11-09T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:39.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Daily | FVG=EURCHF|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:39.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Daily | FVG=GER40.cash|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:39.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:40.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:40.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCAD | Timeframe=Daily | FVG=GBPCAD|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:40.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPUSD | Timeframe=Daily | FVG=GBPUSD|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:41.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Weekly | FVG=USDCHF|Weekly|2026-11-15T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:41.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Weekly | FVG=CHFJPY|Weekly|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:42.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Weekly | FVG=AUDNZD|Weekly|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:42.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Daily | FVG=GBPCHF|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:42.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Weekly | FVG=USDCAD|Weekly|2026-11-15T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:43.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:43.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Daily | FVG=NZDCHF|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:43.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-11-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:44.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:44.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCAD | Timeframe=Daily | FVG=GBPCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:44.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Daily | FVG=AUDCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:45.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Daily | FVG=CADJPY|Daily|2026-11-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:45.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Weekly | FVG=EURJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:46.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPJPY | Timeframe=Weekly | FVG=GBPJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:46.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Weekly | FVG=AUDJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:46.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Weekly | FVG=EURAUD|Weekly|2026-11-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:46.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Weekly | FVG=GBPAUD|Weekly|2026-11-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:47.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Weekly | FVG=AUDNZD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:47.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCHF | Timeframe=Weekly | FVG=AUDCHF|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:48.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:48.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:48.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Weekly | FVG=US30.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:48.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Weekly | FVG=US500.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:49.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Weekly | FVG=GER40.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:50.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURGBP | Timeframe=Daily | FVG=EURGBP|Daily|2026-11-29T22:00:00.0000000Z|Bearish
+06/12/2026 14:48:52.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:53.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Daily | FVG=US30.cash|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:53.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Daily | FVG=US500.cash|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:55.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Daily | FVG=US500.cash|Daily|2026-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:55.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:55.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:56.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Daily | FVG=EURCHF|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:56.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Daily | FVG=AUDJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:56.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Daily | FVG=CADJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:57.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Daily | FVG=NZDCHF|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:57.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:58.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Daily | FVG=DXY.cash|Daily|2026-12-02T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:58.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Daily | FVG=GER40.cash|Daily|2026-12-02T22:00:00.0000000Z|Bullish
+06/12/2026 14:48:58.777 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Daily | FVG=EURUSD|Daily|2026-12-02T22:00:00.0000000Z|Bearish
+06/12/2026 14:49:39.353 | Info | DASHBOARD REBUILD START | Symbols=36
+06/12/2026 14:49:39.368 | Info | DASHBOARD REBUILD END | DurationSeconds=0.02
+06/12/2026 14:51:11.103 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Monthly | FVG=DXY.cash|Monthly|2025-03-31T21:00:00.0000000Z|Bearish
+06/12/2026 14:51:11.103 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Weekly | FVG=DXY.cash|Weekly|2025-03-09T21:00:00.0000000Z|Bearish
+06/12/2026 14:51:15.790 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Weekly | Price=158.571 | Error=Price must be higher than current quote of symbol.
+06/12/2026 14:51:17.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-07-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:51:18.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:18.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Weekly | FVG=USDCAD|Weekly|2025-03-23T21:00:00.0000000Z|Bearish
+06/12/2026 14:51:21.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Daily | FVG=USDCAD|Daily|2026-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:21.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Daily | FVG=USDCAD|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:21.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Monthly | FVG=USDCHF|Monthly|2025-04-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:51:22.790 | Info | FVG PRICE ALERT ERROR | Symbol=USDCHF | Timeframe=Weekly | Price=0.82684 | Error=Price must be higher than current quote of symbol.
+06/12/2026 14:51:25.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Daily | FVG=USDCHF|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:27.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Weekly | FVG=EURUSD|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:51:27.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Weekly | FVG=EURUSD|Weekly|2025-04-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:51:33.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPUSD | Timeframe=Monthly | FVG=GBPUSD|Monthly|2025-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:51:35.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Monthly | FVG=AUDUSD|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:36.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Weekly | FVG=AUDUSD|Weekly|2025-12-07T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:37.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Daily | FVG=AUDUSD|Daily|2025-12-03T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:37.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Daily | FVG=AUDUSD|Daily|2025-12-04T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:42.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDUSD | Timeframe=Daily | FVG=NZDUSD|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:51:46.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2025-10-05T21:00:00.0000000Z|Bullish
+06/12/2026 14:51:47.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:51:48.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:51:49.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPJPY | Timeframe=Monthly | FVG=GBPJPY|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:54.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Monthly | FVG=AUDJPY|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:51:54.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Monthly | FVG=AUDJPY|Monthly|2026-01-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:00.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-10-05T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:00.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:00.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:02.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:03.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Monthly | FVG=CADJPY|Monthly|2025-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:04.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Weekly | FVG=CADJPY|Weekly|2026-09-06T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:08.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Monthly | FVG=CHFJPY|Monthly|2025-10-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:08.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Monthly | FVG=CHFJPY|Monthly|2026-09-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:09.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Weekly | FVG=CHFJPY|Weekly|2025-10-12T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:10.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:11.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2026-10-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:11.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2026-11-12T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:12.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURGBP | Timeframe=Weekly | FVG=EURGBP|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:17.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Weekly | FVG=EURAUD|Weekly|2026-04-12T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:19.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Daily | FVG=EURAUD|Daily|2026-04-07T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:19.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Daily | FVG=EURAUD|Daily|2026-04-08T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:20.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Monthly | FVG=GBPAUD|Monthly|2026-01-31T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:21.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Weekly | FVG=GBPAUD|Weekly|2026-01-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:23.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Daily | FVG=GBPAUD|Daily|2026-01-21T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:23.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Daily | FVG=GBPAUD|Daily|2026-01-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:25.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Monthly | FVG=EURCAD|Monthly|2025-03-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:26.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Weekly | FVG=EURCAD|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:26.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Weekly | FVG=EURCAD|Weekly|2026-10-25T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:31.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Monthly | FVG=AUDCAD|Monthly|2026-01-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:31.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Weekly | FVG=AUDCAD|Weekly|2026-01-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:34.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Daily | FVG=AUDCAD|Daily|2026-01-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:36.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Weekly | FVG=NZDCAD|Weekly|2026-11-01T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:37.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:37.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:38.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Weekly | FVG=EURCHF|Weekly|2026-03-22T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:39.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Monthly | FVG=GBPCHF|Monthly|2026-07-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:40.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Weekly | FVG=GBPCHF|Weekly|2026-07-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:45.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Weekly | FVG=NZDCHF|Weekly|2026-11-01T22:00:00.0000000Z|Bearish
+06/12/2026 14:52:47.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Monthly | FVG=CADCHF|Monthly|2025-06-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:47.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Monthly | FVG=CADCHF|Monthly|2026-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:48.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Weekly | FVG=CADCHF|Weekly|2025-06-29T21:00:00.0000000Z|Bearish
+06/12/2026 14:52:49.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Daily | FVG=CADCHF|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:52:55.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Monthly | FVG=AUDNZD|Monthly|2026-09-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:52:59.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Daily | FVG=AUDNZD|Daily|2026-08-26T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:02.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Monthly | FVG=US500.cash|Monthly|2026-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:02.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Monthly | FVG=US500.cash|Monthly|2026-05-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:03.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Weekly | FVG=US500.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:08.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Monthly | FVG=US100.cash|Monthly|2026-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:09.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Weekly | FVG=US100.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:11.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-04-13T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:14.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Weekly | FVG=US30.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:17.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Daily | FVG=US30.cash|Daily|2026-11-17T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:20.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Weekly | FVG=GER40.cash|Weekly|2026-05-24T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:23.790 | Info | FVG PRICE ALERT ERROR | Symbol=XAUUSD | Timeframe=Monthly | Price=3819.42 | Error=Price must be lower than current quote of symbol.
+06/12/2026 14:53:24.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:24.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2025-09-07T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:25.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:25.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-09-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:26.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-09-02T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:28.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Monthly | FVG=XAGUSD|Monthly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:28.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Monthly | FVG=XAGUSD|Monthly|2025-09-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:29.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:29.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2025-09-07T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:30.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-24T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:30.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-28T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:31.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:31.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-09-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:35.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Monthly | FVG=USOIL.cash|Monthly|2026-03-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:38.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-08-10T21:00:00.0000000Z|Bullish
+06/12/2026 14:53:39.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-11-09T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:39.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Daily | FVG=EURCHF|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:39.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Daily | FVG=GER40.cash|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:39.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:40.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:40.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCAD | Timeframe=Daily | FVG=GBPCAD|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:40.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPUSD | Timeframe=Daily | FVG=GBPUSD|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:41.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Weekly | FVG=USDCHF|Weekly|2026-11-15T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:41.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Weekly | FVG=CHFJPY|Weekly|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:42.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Weekly | FVG=AUDNZD|Weekly|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:42.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Daily | FVG=GBPCHF|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:42.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Weekly | FVG=USDCAD|Weekly|2026-11-15T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:43.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:43.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Daily | FVG=NZDCHF|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:43.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-11-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:44.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:44.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCAD | Timeframe=Daily | FVG=GBPCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:44.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Daily | FVG=AUDCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:45.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Daily | FVG=CADJPY|Daily|2026-11-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:45.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Weekly | FVG=EURJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:46.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPJPY | Timeframe=Weekly | FVG=GBPJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:46.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Weekly | FVG=AUDJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:46.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Weekly | FVG=EURAUD|Weekly|2026-11-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:46.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Weekly | FVG=GBPAUD|Weekly|2026-11-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:47.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Weekly | FVG=AUDNZD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:47.806 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCHF | Timeframe=Weekly | FVG=AUDCHF|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:48.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:48.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:48.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Weekly | FVG=US30.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:48.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Weekly | FVG=US500.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:49.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Weekly | FVG=GER40.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:50.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURGBP | Timeframe=Daily | FVG=EURGBP|Daily|2026-11-29T22:00:00.0000000Z|Bearish
+06/12/2026 14:53:52.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:53.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Daily | FVG=US30.cash|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:53.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Daily | FVG=US500.cash|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:55.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Daily | FVG=US500.cash|Daily|2026-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:55.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:55.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:56.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Daily | FVG=EURCHF|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:56.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Daily | FVG=AUDJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:56.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Daily | FVG=CADJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:57.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Daily | FVG=NZDCHF|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:57.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:58.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Daily | FVG=DXY.cash|Daily|2026-12-02T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:58.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Daily | FVG=GER40.cash|Daily|2026-12-02T22:00:00.0000000Z|Bullish
+06/12/2026 14:53:58.790 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Daily | FVG=EURUSD|Daily|2026-12-02T22:00:00.0000000Z|Bearish
+06/12/2026 14:56:12.021 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Monthly | FVG=DXY.cash|Monthly|2025-03-31T21:00:00.0000000Z|Bearish
+06/12/2026 14:56:12.021 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Weekly | FVG=DXY.cash|Weekly|2025-03-09T21:00:00.0000000Z|Bearish
+06/12/2026 14:56:16.771 | Info | FVG PRICE ALERT ERROR | Symbol=USDJPY | Timeframe=Weekly | Price=158.571 | Error=Price must be higher than current quote of symbol.
+06/12/2026 14:56:18.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-07-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:56:19.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:19.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Weekly | FVG=USDCAD|Weekly|2025-03-23T21:00:00.0000000Z|Bearish
+06/12/2026 14:56:22.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Daily | FVG=USDCAD|Daily|2026-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:22.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Daily | FVG=USDCAD|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:22.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Monthly | FVG=USDCHF|Monthly|2025-04-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:56:23.771 | Info | FVG PRICE ALERT ERROR | Symbol=USDCHF | Timeframe=Weekly | Price=0.82684 | Error=Price must be higher than current quote of symbol.
+06/12/2026 14:56:26.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Daily | FVG=USDCHF|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:28.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Weekly | FVG=EURUSD|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:56:28.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Weekly | FVG=EURUSD|Weekly|2025-04-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:56:34.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPUSD | Timeframe=Monthly | FVG=GBPUSD|Monthly|2025-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:56:36.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Monthly | FVG=AUDUSD|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:37.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Weekly | FVG=AUDUSD|Weekly|2025-12-07T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:38.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Daily | FVG=AUDUSD|Daily|2025-12-03T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:38.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDUSD | Timeframe=Daily | FVG=AUDUSD|Daily|2025-12-04T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:43.787 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDUSD | Timeframe=Daily | FVG=NZDUSD|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:56:47.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2025-10-05T21:00:00.0000000Z|Bullish
+06/12/2026 14:56:48.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:56:49.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Daily | FVG=EURJPY|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:56:50.771 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPJPY | Timeframe=Monthly | FVG=GBPJPY|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:55.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Monthly | FVG=AUDJPY|Monthly|2025-12-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:56:55.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Monthly | FVG=AUDJPY|Monthly|2026-01-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:01.798 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-10-05T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:01.798 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:01.798 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2025-11-10T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:03.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:04.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Monthly | FVG=CADJPY|Monthly|2025-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:05.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Weekly | FVG=CADJPY|Weekly|2026-09-06T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:09.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Monthly | FVG=CHFJPY|Monthly|2025-10-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:09.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Monthly | FVG=CHFJPY|Monthly|2026-09-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:10.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Weekly | FVG=CHFJPY|Weekly|2025-10-12T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:11.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2025-10-06T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:12.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2026-10-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:12.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Daily | FVG=CHFJPY|Daily|2026-11-12T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:13.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURGBP | Timeframe=Weekly | FVG=EURGBP|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:18.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Weekly | FVG=EURAUD|Weekly|2026-04-12T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:20.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Daily | FVG=EURAUD|Daily|2026-04-07T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:20.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Daily | FVG=EURAUD|Daily|2026-04-08T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:21.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Monthly | FVG=GBPAUD|Monthly|2026-01-31T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:22.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Weekly | FVG=GBPAUD|Weekly|2026-01-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:24.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Daily | FVG=GBPAUD|Daily|2026-01-21T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:24.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Daily | FVG=GBPAUD|Daily|2026-01-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:26.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Monthly | FVG=EURCAD|Monthly|2025-03-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:27.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Weekly | FVG=EURCAD|Weekly|2025-03-09T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:27.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCAD | Timeframe=Weekly | FVG=EURCAD|Weekly|2026-10-25T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:32.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Monthly | FVG=AUDCAD|Monthly|2026-01-31T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:32.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Weekly | FVG=AUDCAD|Weekly|2026-01-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:35.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Daily | FVG=AUDCAD|Daily|2026-01-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:37.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Weekly | FVG=NZDCAD|Weekly|2026-11-01T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:38.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:38.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-16T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:39.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Weekly | FVG=EURCHF|Weekly|2026-03-22T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:40.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Monthly | FVG=GBPCHF|Monthly|2026-07-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:41.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Weekly | FVG=GBPCHF|Weekly|2026-07-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:46.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Weekly | FVG=NZDCHF|Weekly|2026-11-01T22:00:00.0000000Z|Bearish
+06/12/2026 14:57:48.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Monthly | FVG=CADCHF|Monthly|2025-06-30T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:48.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Monthly | FVG=CADCHF|Monthly|2026-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:57:49.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Weekly | FVG=CADCHF|Weekly|2025-06-29T21:00:00.0000000Z|Bearish
+06/12/2026 14:57:50.798 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADCHF | Timeframe=Daily | FVG=CADCHF|Daily|2026-11-11T22:00:00.0000000Z|Bullish
+06/12/2026 14:57:56.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Monthly | FVG=AUDNZD|Monthly|2026-09-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:00.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Daily | FVG=AUDNZD|Daily|2026-08-26T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:03.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Monthly | FVG=US500.cash|Monthly|2026-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:03.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Monthly | FVG=US500.cash|Monthly|2026-05-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:04.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Weekly | FVG=US500.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:09.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Monthly | FVG=US100.cash|Monthly|2026-04-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:10.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Weekly | FVG=US100.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:12.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-04-13T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:15.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Weekly | FVG=US30.cash|Weekly|2026-04-19T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:18.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Daily | FVG=US30.cash|Daily|2026-11-17T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:21.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Weekly | FVG=GER40.cash|Weekly|2026-05-24T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:24.782 | Info | FVG PRICE ALERT ERROR | Symbol=XAUUSD | Timeframe=Monthly | Price=3819.42 | Error=Price must be lower than current quote of symbol.
+06/12/2026 14:58:25.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:25.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2025-09-07T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:26.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:26.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-09-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:27.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2025-09-02T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:29.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Monthly | FVG=XAGUSD|Monthly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:29.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Monthly | FVG=XAGUSD|Monthly|2025-09-30T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:30.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:30.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2025-09-07T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:31.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-24T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:31.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-28T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:32.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-08-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:32.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2025-09-01T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:36.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Monthly | FVG=USOIL.cash|Monthly|2026-03-31T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:39.798 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-08-10T21:00:00.0000000Z|Bullish
+06/12/2026 14:58:40.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-11-09T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:40.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Daily | FVG=EURCHF|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:40.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Daily | FVG=GER40.cash|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:40.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Daily | FVG=XAUUSD|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:41.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2026-11-18T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:41.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCAD | Timeframe=Daily | FVG=GBPCAD|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:41.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPUSD | Timeframe=Daily | FVG=GBPUSD|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:42.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCHF | Timeframe=Weekly | FVG=USDCHF|Weekly|2026-11-15T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:42.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CHFJPY | Timeframe=Weekly | FVG=CHFJPY|Weekly|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:43.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Weekly | FVG=AUDNZD|Weekly|2026-11-15T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:43.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCHF | Timeframe=Daily | FVG=GBPCHF|Daily|2026-11-19T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:43.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDCAD | Timeframe=Weekly | FVG=USDCAD|Weekly|2026-11-15T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:44.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDJPY | Timeframe=Daily | FVG=NZDJPY|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:44.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Daily | FVG=NZDCHF|Daily|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:44.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USOIL.cash | Timeframe=Daily | FVG=USOIL.cash|Daily|2026-11-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:45.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCAD | Timeframe=Daily | FVG=NZDCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:45.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPCAD | Timeframe=Daily | FVG=GBPCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:45.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCAD | Timeframe=Daily | FVG=AUDCAD|Daily|2026-11-25T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:46.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Daily | FVG=CADJPY|Daily|2026-11-25T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:46.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURJPY | Timeframe=Weekly | FVG=EURJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:47.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPJPY | Timeframe=Weekly | FVG=GBPJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:47.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Weekly | FVG=AUDJPY|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:47.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURAUD | Timeframe=Weekly | FVG=EURAUD|Weekly|2026-11-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:47.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GBPAUD | Timeframe=Weekly | FVG=GBPAUD|Weekly|2026-11-22T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:48.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDNZD | Timeframe=Weekly | FVG=AUDNZD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:48.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDCHF | Timeframe=Weekly | FVG=AUDCHF|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:49.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAUUSD | Timeframe=Weekly | FVG=XAUUSD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:49.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Weekly | FVG=XAGUSD|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:49.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Weekly | FVG=US30.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:49.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Weekly | FVG=US500.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:50.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Weekly | FVG=GER40.cash|Weekly|2026-11-22T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:51.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURGBP | Timeframe=Daily | FVG=EURGBP|Daily|2026-11-29T22:00:00.0000000Z|Bearish
+06/12/2026 14:58:53.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=XAGUSD | Timeframe=Daily | FVG=XAGUSD|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:54.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US30.cash | Timeframe=Daily | FVG=US30.cash|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:54.782 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Daily | FVG=US500.cash|Daily|2026-11-29T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:56.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US500.cash | Timeframe=Daily | FVG=US500.cash|Daily|2026-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:56.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-11-30T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:56.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=USDJPY | Timeframe=Daily | FVG=USDJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:57.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURCHF | Timeframe=Daily | FVG=EURCHF|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:57.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=AUDJPY | Timeframe=Daily | FVG=AUDJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:57.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=CADJPY | Timeframe=Daily | FVG=CADJPY|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:58.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=NZDCHF | Timeframe=Daily | FVG=NZDCHF|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:58.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=US100.cash | Timeframe=Daily | FVG=US100.cash|Daily|2026-12-01T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:59.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=DXY.cash | Timeframe=Daily | FVG=DXY.cash|Daily|2026-12-02T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:59.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=GER40.cash | Timeframe=Daily | FVG=GER40.cash|Daily|2026-12-02T22:00:00.0000000Z|Bullish
+06/12/2026 14:58:59.793 | Info | FVG PRICE ALERT SKIPPED | Already triggered | Symbol=EURUSD | Timeframe=Daily | FVG=EURUSD|Daily|2026-12-02T22:00:00.0000000Z|Bearish
