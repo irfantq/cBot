@@ -10791,7 +10791,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             return;
         }
 
-
+                
         if (sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_M1 ||
             sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_W1 ||
             sortColumn == DashboardSortColumn.HTF_IRL_FVG_Triggered_Alert_D1)
@@ -10805,43 +10805,55 @@ public partial class CustomFVGsDetectorEngine : Robot
             else
                 alertTimeFrame = TimeFrame.Daily;
 
-            sortedSymbols.Sort((symbolA, symbolB) =>
+            Dictionary<string, FvgRecord> alertBySymbol =
+                new Dictionary<string, FvgRecord>();
+
+            Dictionary<string, int> alertWatchlistOrder =
+                new Dictionary<string, int>();
+
+            // Retrieve each symbol's triggered alert only once.
+            for (int i = 0;
+                 i < _dashboardWatchlistSymbols.Count;
+                 i++)
             {
-                string keyA =
+                string symbolName = _dashboardWatchlistSymbols[i];
+
+                alertWatchlistOrder[symbolName] = i;
+
+                string key =
                     GetPriceAlertDashboardKey(
-                        symbolA,
+                        symbolName,
                         alertTimeFrame);
 
-                string keyB =
-                    GetPriceAlertDashboardKey(
-                        symbolB,
-                        alertTimeFrame);
+                FvgRecord alertRecord = null;
 
-                bool hasA =
-                    _latestTriggeredPriceAlertBySymbolAndTimeFrame.TryGetValue(
-                        keyA,
-                        out FvgRecord alertA) &&
-                    alertA != null &&
-                    alertA.PriceAlertTriggeredTime.HasValue;
-
-                bool hasB =
-                    _latestTriggeredPriceAlertBySymbolAndTimeFrame.TryGetValue(
-                        keyB,
-                        out FvgRecord alertB) &&
-                    alertB != null &&
-                    alertB.PriceAlertTriggeredTime.HasValue;
-
-                if (!hasA && !hasB)
+                if (_latestTriggeredPriceAlertBySymbolAndTimeFrame.TryGetValue(
+                        key,
+                        out FvgRecord foundAlert) &&
+                    foundAlert != null &&
+                    foundAlert.PriceAlertTriggeredTime.HasValue)
                 {
-                    return _dashboardWatchlistSymbols.IndexOf(symbolA)
-                        .CompareTo(
-                            _dashboardWatchlistSymbols.IndexOf(symbolB));
+                    alertRecord = foundAlert;
                 }
 
-                if (!hasA)
+                alertBySymbol[symbolName] = alertRecord;
+            }
+
+            sortedSymbols.Sort((symbolA, symbolB) =>
+            {
+                FvgRecord alertA = alertBySymbol[symbolA];
+                FvgRecord alertB = alertBySymbol[symbolB];
+
+                if (alertA == null && alertB == null)
+                {
+                    return alertWatchlistOrder[symbolA].CompareTo(
+                        alertWatchlistOrder[symbolB]);
+                }
+
+                if (alertA == null)
                     return 1;
 
-                if (!hasB)
+                if (alertB == null)
                     return -1;
 
                 int result =
@@ -10850,9 +10862,8 @@ public partial class CustomFVGsDetectorEngine : Robot
 
                 return result != 0
                     ? result
-                    : _dashboardWatchlistSymbols.IndexOf(symbolA)
-                        .CompareTo(
-                            _dashboardWatchlistSymbols.IndexOf(symbolB));
+                    : alertWatchlistOrder[symbolA].CompareTo(
+                        alertWatchlistOrder[symbolB]);
             });
 
             RebuildDashboardRows(sortedSymbols);
