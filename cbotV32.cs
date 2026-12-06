@@ -10956,68 +10956,65 @@ public partial class CustomFVGsDetectorEngine : Robot
             timeFrame = TimeFrame.Hour;
         }
 
+                
         Dictionary<string, int> watchlistOrder =
             new Dictionary<string, int>();
 
+        Dictionary<string, FvgRecord> fvgBySymbol =
+            new Dictionary<string, FvgRecord>();
+
+        // Calculate the latest active FVG once per symbol.
         for (int i = 0;
              i < _dashboardWatchlistSymbols.Count;
              i++)
         {
-            watchlistOrder[
-                _dashboardWatchlistSymbols[i]] = i;
+            string symbolName =
+                _dashboardWatchlistSymbols[i];
+
+            watchlistOrder[symbolName] = i;
+
+            fvgBySymbol[symbolName] =
+                FindLatestActiveFvg(
+                    symbolName,
+                    timeFrame);
         }
 
-        sortedSymbols.Sort(
-            (symbolA, symbolB) =>
+        sortedSymbols.Sort((symbolA, symbolB) =>
+        {
+            FvgRecord fvgA = fvgBySymbol[symbolA];
+            FvgRecord fvgB = fvgBySymbol[symbolB];
+
+            // Assets without active FVGs go last.
+            if (fvgA == null && fvgB == null)
             {
-                FvgRecord fvgA =
-                    FindLatestActiveFvg(
-                        symbolA,
-                        timeFrame);
+                return watchlistOrder[symbolA].CompareTo(
+                    watchlistOrder[symbolB]);
+            }
 
-                FvgRecord fvgB =
-                    FindLatestActiveFvg(
-                        symbolB,
-                        timeFrame);
+            if (fvgA == null)
+                return 1;
 
-                // Assets with no active FVG go last.
-                if (fvgA == null && fvgB == null)
-                {
-                    return watchlistOrder[symbolA]
-                        .CompareTo(
-                            watchlistOrder[symbolB]);
-                }
+            if (fvgB == null)
+                return -1;
 
-                if (fvgA == null)
-                    return 1;
+            DateTime timeA =
+                fvgA.Formation.ThirdCandleCloseTime;
 
-                if (fvgB == null)
-                    return -1;
+            DateTime timeB =
+                fvgB.Formation.ThirdCandleCloseTime;
 
-                DateTime timeA =
-                    fvgA.Formation.ThirdCandleCloseTime;
+            // Newest confirmed FVG first.
+            int result = timeB.CompareTo(timeA);
 
-                DateTime timeB =
-                    fvgB.Formation.ThirdCandleCloseTime;
-
-                // Newest confirmed FVG first.
-                int result =
-                    timeB.CompareTo(timeA);
-
-                // Preserve Watchlist order when
-                // confirmation times are identical.
-                if (result == 0)
-                {
-                    result =
-                        watchlistOrder[symbolA]
-                            .CompareTo(
-                                watchlistOrder[symbolB]);
-                }
-
-                return result;
-            });
+            // Preserve original Watchlist order for equal timestamps.
+            return result != 0
+                ? result
+                : watchlistOrder[symbolA].CompareTo(
+                    watchlistOrder[symbolB]);
+        });
 
         RebuildDashboardRows(sortedSymbols);
+
     }
 
     private void ProcessFvgDashboard()
