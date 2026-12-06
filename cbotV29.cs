@@ -10634,9 +10634,9 @@ public partial class CustomFVGsDetectorEngine : Robot
         // -------------------------------------------------
         // MARKET STRUCTURE + BIAS ALIGNMENT SORTING
         // -------------------------------------------------
-
+                
         if (sortColumn == DashboardSortColumn.Bias_Alignment_M1_W1 ||
-            sortColumn == DashboardSortColumn.Bias_Alignment_W1_D1 || 
+            sortColumn == DashboardSortColumn.Bias_Alignment_W1_D1 ||
             sortColumn == DashboardSortColumn.Bias_Alignment_D1_4H)
         {
             TimeFrame firstTimeFrame;
@@ -10658,36 +10658,44 @@ public partial class CustomFVGsDetectorEngine : Robot
                 secondTimeFrame = TimeFrame.Hour4;
             }
 
+            Dictionary<string, bool> hasAlignmentBySymbol =
+                new Dictionary<string, bool>();
+
+            Dictionary<string, bool> alignedBySymbol =
+                new Dictionary<string, bool>();
+
             Dictionary<string, int> alignmentWatchlistOrder =
                 new Dictionary<string, int>();
 
+            // Calculate alignment once per symbol.
             for (int i = 0;
                  i < _dashboardWatchlistSymbols.Count;
                  i++)
             {
-                alignmentWatchlistOrder[
-                    _dashboardWatchlistSymbols[i]] = i;
+                string symbolName = _dashboardWatchlistSymbols[i];
+
+                alignmentWatchlistOrder[symbolName] = i;
+
+                bool isAligned;
+                string biasAlignmentTrend;
+
+                bool hasAlignment =
+                    TryGetMarketStructureAlignment(
+                        symbolName,
+                        firstTimeFrame,
+                        secondTimeFrame,
+                        out isAligned,
+                        out biasAlignmentTrend);
+
+                hasAlignmentBySymbol[symbolName] = hasAlignment;
+                alignedBySymbol[symbolName] = isAligned;
             }
 
             sortedSymbols.Sort((symbolA, symbolB) =>
             {
-                bool hasA =
-                    TryGetMarketStructureAlignment(
-                        symbolA,
-                        firstTimeFrame,
-                        secondTimeFrame,
-                        out bool alignedA,
-                        out string biasAlignmentTrendA);
+                bool hasA = hasAlignmentBySymbol[symbolA];
+                bool hasB = hasAlignmentBySymbol[symbolB];
 
-                bool hasB =
-                    TryGetMarketStructureAlignment(
-                        symbolB,
-                        firstTimeFrame,
-                        secondTimeFrame,
-                        out bool alignedB,
-                        out string biasAlignmentTrendB);
-
-                // Symbols without both bias states go last.
                 if (!hasA && !hasB)
                 {
                     return alignmentWatchlistOrder[symbolA].CompareTo(
@@ -10700,19 +10708,21 @@ public partial class CustomFVGsDetectorEngine : Robot
                 if (!hasB)
                     return -1;
 
+                bool alignedA = alignedBySymbol[symbolA];
+                bool alignedB = alignedBySymbol[symbolB];
+
                 // Aligned symbols appear first.
                 if (alignedA != alignedB)
                     return alignedA ? -1 : 1;
 
-                // Preserve Watchlist order for equal results.
                 return alignmentWatchlistOrder[symbolA].CompareTo(
                     alignmentWatchlistOrder[symbolB]);
             });
 
             RebuildDashboardRows(sortedSymbols);
-
             return;
         }
+
 
         if (sortColumn == DashboardSortColumn.LTF_Trade_Entry_D1 ||
             sortColumn == DashboardSortColumn.LTF_Trade_Entry_4H ||
@@ -10907,7 +10917,7 @@ public partial class CustomFVGsDetectorEngine : Robot
             RebuildDashboardRows(sortedSymbols);
             return;
         }
-        
+
 
         TimeFrame timeFrame;
 
