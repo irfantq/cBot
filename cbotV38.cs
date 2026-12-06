@@ -2052,6 +2052,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                             bars.TimeFrame == TimeFrame.Hour)
                         {
                             DetectTradeEntryForNewLtfFvg(fvg, false);
+                            DetectPossibleCandidateForNewLtfFvg(fvg);
                         }
                     }
 
@@ -4842,6 +4843,7 @@ public partial class CustomFVGsDetectorEngine : Robot
                 bars.TimeFrame == TimeFrame.Hour)
             {
                 DetectTradeEntryForNewLtfFvg(fvg, true);
+                DetectPossibleCandidateForNewLtfFvg(fvg);
             }
         }
 
@@ -6845,6 +6847,59 @@ public partial class CustomFVGsDetectorEngine : Robot
         }
     }
 
+    private void DetectPossibleCandidateForNewLtfFvg(
+        FvgFormation ltfFvg)
+    {
+        if (ltfFvg == null ||
+            !IsConfirmedClosedFvg(ltfFvg))
+        {
+            return;
+        }
+
+        List<FvgRecord> matchingHtfRecords =
+            FindMatchingTriggeredHtfFvgs(
+                ltfFvg,
+                true);
+
+        foreach (FvgRecord htfRecord in matchingHtfRecords)
+        {
+            if (htfRecord == null ||
+                htfRecord.Formation == null ||
+                _possibleCandidateSignals.ContainsKey(htfRecord.Key))
+            {
+                continue;
+            }
+
+            PossibleCandidateSignal signal =
+                new PossibleCandidateSignal
+                {
+                    LtfFvgKey = ltfFvg.Key,
+                    HtfFvgKey = htfRecord.Key,
+                    TriggerTime = ltfFvg.ThirdCandleCloseTime
+                };
+
+            if (!IsPossibleCandidateSignalValid(
+                    signal,
+                    out FvgRecord validatedLtfRecord,
+                    out FvgRecord validatedHtfRecord))
+            {
+                continue;
+            }
+
+            _possibleCandidateSignals.Add(
+                signal.Key,
+                signal);
+
+            Print(
+                $"POSSIBLE CANDIDATE CONFIRMED | " +
+                $"Symbol={ltfFvg.SymbolName} | " +
+                $"Direction={ltfFvg.Direction} | " +
+                $"LTF={ltfFvg.TimeFrame.Name} | " +
+                $"HTF={htfRecord.Formation.TimeFrame.Name} | " +
+                $"TriggerTime={signal.TriggerTime:yyyy-MM-dd HH:mm:ss}");
+        }
+    }
+
     private void RebuildTradeEntrySignalsAfterLifecycleRevalidation()
     {
         List<string> invalidKeys =
@@ -8483,6 +8538,103 @@ public partial class CustomFVGsDetectorEngine : Robot
         UpdateDashboardTradeEntryCell(
             symbolName,
             ltfTimeFrame);
+    }
+
+    private bool IsPossibleCandidateSignalValid(
+        PossibleCandidateSignal signal,
+        out FvgRecord ltfRecord,
+        out FvgRecord htfRecord)
+    {
+        ltfRecord = null;
+        htfRecord = null;
+
+        if (signal == null ||
+            string.IsNullOrWhiteSpace(signal.LtfFvgKey) ||
+            string.IsNullOrWhiteSpace(signal.HtfFvgKey))
+        {
+            return false;
+        }
+
+        if (!_fvgRegistry.TryGetValue(
+                signal.LtfFvgKey,
+                out ltfRecord) ||
+            ltfRecord?.Formation == null)
+        {
+            return false;
+        }
+
+        if (!_fvgRegistry.TryGetValue(
+                signal.HtfFvgKey,
+                out htfRecord) ||
+            htfRecord?.Formation == null)
+        {
+            return false;
+        }
+
+        if (!ltfRecord.IsActive ||
+            ltfRecord.State != FvgLifecycleState.Active ||
+            !htfRecord.IsActive ||
+            htfRecord.State != FvgLifecycleState.Active)
+        {
+            return false;
+        }
+
+        FvgFormation ltf = ltfRecord.Formation;
+        FvgFormation htf = htfRecord.Formation;
+
+        if (!IsConfirmedClosedFvg(ltf) ||
+            !IsConfirmedClosedFvg(htf))
+        {
+            return false;
+        }
+
+        if (!string.Equals(
+                ltf.SymbolName,
+                htf.SymbolName,
+                StringComparison.Ordinal))
+        {
+            return false;
+        }
+
+        bool correctTimeframePair =
+            (ltf.TimeFrame == TimeFrame.Daily &&
+             htf.TimeFrame == TimeFrame.Monthly) ||
+            (ltf.TimeFrame == TimeFrame.Hour4 &&
+             htf.TimeFrame == TimeFrame.Weekly) ||
+            (ltf.TimeFrame == TimeFrame.Hour &&
+             htf.TimeFrame == TimeFrame.Daily);
+
+        if (!correctTimeframePair ||
+            ltf.Direction != htf.Direction)
+        {
+            return false;
+        }
+
+        if (!htfRecord.PriceAlertTriggered ||
+            !htfRecord.PriceAlertTriggeredTime.HasValue)
+        {
+            return false;
+        }
+
+        if (ltf.ThirdCandleCloseTime.ToUniversalTime() <=
+            htfRecord.PriceAlertTriggeredTime.Value.ToUniversalTime())
+        {
+            return false;
+        }
+
+        if (signal.TriggerTime.ToUniversalTime() !=
+            ltf.ThirdCandleCloseTime.ToUniversalTime())
+        {
+            return false;
+        }
+
+        if (!IsLtfFvgPositionAlignedWithHtf(ltf, htf))
+            return false;
+
+        // Deliberately no Market Structure / CHoCH check.
+        return IsTradeEntryTpTargetStillValid(
+            htfRecord,
+            signal.TriggerTime);
     }
 
     private bool IsTradeEntrySignalValid(
